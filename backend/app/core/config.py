@@ -96,6 +96,9 @@ class Settings:
     retention_days: int = field(default_factory=lambda: int(os.environ.get("OCULENS_RETENTION_DAYS", "30")))
     store_uploaded_images: bool = field(default_factory=lambda: _env_bool("OCULENS_STORE_IMAGES", False))
     api_key: str = field(default_factory=lambda: os.environ.get("OCULENS_API_KEY", "").strip())
+    require_api_key_enabled: Optional[bool] = None
+    allow_public_demo: bool = field(default_factory=lambda: _env_bool("OCULENS_ALLOW_PUBLIC_DEMO", False))
+    allow_ephemeral_database: bool = field(default_factory=lambda: _env_bool("OCULENS_ALLOW_EPHEMERAL_DB", False))
     rate_limit_per_min: int = field(default_factory=lambda: int(os.environ.get("OCULENS_RATE_LIMIT_PER_MIN", "60")))
     cors_origins: List[str] = field(
         default_factory=lambda: [
@@ -107,6 +110,19 @@ class Settings:
             if o.strip()
         ]
     )
+
+    def __post_init__(self) -> None:
+        # Respect an explicit constructor value, otherwise derive the default from
+        # the effective Settings.environment (not only the process environment).
+        if self.require_api_key_enabled is None:
+            object.__setattr__(
+                self,
+                "require_api_key_enabled",
+                _env_bool(
+                    "OCULENS_REQUIRE_API_KEY",
+                    str(self.environment).strip().lower() == "production",
+                ),
+            )
 
 
 def load_settings() -> Settings:

@@ -33,11 +33,12 @@ SEED_MODEL_VERSIONS: List[Dict[str, Any]] = [
         "split_version": "sha256_lockbox_823_zero_overlap",
         "temperature": 1.0,
         "recommended_threshold": 0.50,
-        "status": "production_champion_glaucoma_ensemble",
+        "status": "research_candidate_reproducibility_pending",
         "limitations": [
             "Research screening prototype only; not clinically validated or regulator-cleared.",
             "Grad-CAM reflects the primary ConvNeXt-Tiny member (exp004) rather than DINOv2 ViT self-attention.",
-            "External zero-shot PAPILA performance (0.8783 AUROC) shows expected domain shift vs Chákṣu (0.9246 AUROC).",
+            "The ensemble summary metrics are reported in repository seed metadata; per-sample predictions and a matching evaluation artifact are not included in this source archive, so reproduce before treating them as independently verified.",
+            "External zero-shot PAPILA performance (0.8783 AUROC) shows domain shift vs Chákṣu (0.9246 AUROC); these ensemble summary values require reproduction from the cited checkpoint set.",
         ],
         "metrics": {
             "chaksu_official_test_auroc": 0.9246,
@@ -148,10 +149,11 @@ SEED_MODEL_VERSIONS: List[Dict[str, Any]] = [
         "split_version": "sha256_zero_leakage_lockbox_2190_hashes",
         "temperature": 1.0466,
         "recommended_threshold": 0.50,
-        "status": "research_champion_dr",
+        "status": "research_candidate_reproducibility_pending",
         "limitations": [
-            "Zero-shot validated on locked Messidor-2 (n=1,744) and IDRiD (n=455) with 0 SHA-256 overlaps; not clinically cleared for diagnosis.",
-            "Trained on APTOS 2019 + DDR (14,184 images) with Ben Graham illumination blend and 2-view horizontal TTA.",
+            "Reported zero-shot results on Messidor-2 (n=1,744) and IDRiD (n=455); matching per-sample prediction files and evaluation reports are not included in this source archive and must be reproduced before independent verification.",
+            "Trained on APTOS 2019 + DDR (14,184 images) with Ben Graham illumination blend and 2-view horizontal TTA, according to the experiment record.",
+            "Research prototype only; not clinically validated or regulator-cleared.",
         ],
         "metrics": {
             "messidor2_zero_shot_ref_auroc": 0.9454,
@@ -182,8 +184,8 @@ SEED_EVALUATION_RUNS: List[Dict[str, Any]] = [
         "mean_dice": None,
         "od_dice": None,
         "oc_dice": None,
-        "operating_point_note": "Calibrated logit-averaged 3-model ensemble (exp004 + exp005d ConvNeXt-Tiny 384px + exp005e DINOv2 ViT 392px) evaluated on untouched Chákṣu Official Test.zip.",
-        "leakage_audit_note": "Protected by 823-image SHA-256 lockbox (0 exact overlaps across training splits).",
+        "operating_point_note": "Repository seed record reports a calibrated logit-averaged 3-model ensemble (exp004 + exp005d ConvNeXt-Tiny 384px + exp005e DINOv2 ViT 392px) on Chákṣu Official Test.zip; a matching prediction-level artifact is not bundled and must be reproduced before independent verification.",
+        "leakage_audit_note": "Seed metadata reports an 823-image SHA-256 lockbox and 0 exact overlaps; underlying per-sample audit artifacts are not included in this source archive.",
     },
     {
         "run_name": "ens_004_005d_005e_papila_zero_shot_external",
@@ -202,8 +204,8 @@ SEED_EVALUATION_RUNS: List[Dict[str, Any]] = [
         "mean_dice": None,
         "od_dice": None,
         "oc_dice": None,
-        "operating_point_note": "Strictly unseen external hospital cohort (95% bootstrap CI 0.819-0.928); no PAPILA images used during training, calibration, or threshold selection.",
-        "leakage_audit_note": "Protected by 823-image SHA-256 lockbox; 0 PAPILA samples in training/validation.",
+        "operating_point_note": "Repository seed record reports this as a zero-shot external cohort result (95% bootstrap CI 0.819-0.928); the matching ensemble prediction file/report is not bundled and needs reproduction before independent verification.",
+        "leakage_audit_note": "Seed metadata reports 0 PAPILA samples in training/validation; source manifests and per-sample evaluation artifacts are not included in this archive.",
     },
     {
         "run_name": "exp002_justraigs_v34_val",
@@ -362,8 +364,8 @@ SEED_EVALUATION_RUNS: List[Dict[str, Any]] = [
         "mean_dice": None,
         "od_dice": None,
         "oc_dice": None,
-        "operating_point_note": "512x512 Dual-Head ConvNeXt-Tiny (APTOS+DDR, 2-view TTA); QWK=0.7653 (95% CI 0.737-0.789); T_ICDR=0.858, T_Ref=1.047.",
-        "leakage_audit_note": "Strictly zero-shot: 0 overlaps against 2,190 SHA-256 lockbox hashes.",
+        "operating_point_note": "Repository seed metadata reports a 512x512 Dual-Head ConvNeXt-Tiny (APTOS+DDR, 2-view TTA) result; the matching per-sample prediction file and evaluation report are not included in this archive and must be reproduced before independent verification.",
+        "leakage_audit_note": "Repository seed metadata reports zero-shot evaluation and 0 overlaps against 2,190 SHA-256 lockbox hashes; source manifests and per-sample overlap evidence are not included in this archive.",
     },
     {
         "run_name": "exp006b_dr_idrid_zero_shot",
@@ -382,8 +384,8 @@ SEED_EVALUATION_RUNS: List[Dict[str, Any]] = [
         "mean_dice": None,
         "od_dice": None,
         "oc_dice": None,
-        "operating_point_note": "512x512 Dual-Head ConvNeXt-Tiny (APTOS+DDR, 2-view TTA); QWK=0.8235 (95% CI 0.781-0.849); perfect 5-grade monotonicity.",
-        "leakage_audit_note": "Strictly zero-shot: 0 overlaps against 2,190 SHA-256 lockbox hashes.",
+        "operating_point_note": "Repository seed metadata reports a 512x512 Dual-Head ConvNeXt-Tiny (APTOS+DDR, 2-view TTA) result; the matching per-sample prediction file and evaluation report are not included in this archive and must be reproduced before independent verification.",
+        "leakage_audit_note": "Repository seed metadata reports zero-shot evaluation and 0 overlaps against 2,190 SHA-256 lockbox hashes; source manifests and per-sample overlap evidence are not included in this archive.",
     },
 ]
 
@@ -396,6 +398,7 @@ class DatabaseRepository:
         self.retention_days = max(1, int(retention_days))
         self.is_postgres = database_url.startswith(("postgresql://", "postgres://"))
         self._lock = threading.Lock()
+        self._case_update_lock = threading.Lock()
         self._sqlite_path: Optional[Path] = None
         if not self.is_postgres:
             raw = database_url.replace("sqlite:///", "", 1)
@@ -554,6 +557,15 @@ class DatabaseRepository:
                                 now,
                             ),
                         )
+                    else:
+                        # Refresh seeded evidence status and limitations on existing DBs too.
+                        # Do not silently replace numeric metrics stored by an operator.
+                        cur.execute(
+                            self._q(
+                                "UPDATE model_versions SET status = ?, limitations_json = ? WHERE version_tag = ?"
+                            ),
+                            (m["status"], json.dumps(m["limitations"]), m["version_tag"]),
+                        )
                 for e in SEED_EVALUATION_RUNS:
                     cur.execute(
                         self._q("SELECT 1 FROM evaluation_runs WHERE run_name = ?"),
@@ -589,6 +601,14 @@ class DatabaseRepository:
                                 e["leakage_audit_note"],
                                 now,
                             ),
+                        )
+                    else:
+                        # Existing rows need the same provenance warning as fresh databases.
+                        cur.execute(
+                            self._q(
+                                "UPDATE evaluation_runs SET operating_point_note = ?, leakage_audit_note = ? WHERE run_name = ?"
+                            ),
+                            (e["operating_point_note"], e["leakage_audit_note"], e["run_name"]),
                         )
                 conn.commit()
             finally:
@@ -761,9 +781,14 @@ class DatabaseRepository:
                     self._q("DELETE FROM inference_records WHERE expires_at < ?"),
                     (now_iso,),
                 )
-                count = int(cur.rowcount or 0)
+                inference_count = int(cur.rowcount or 0)
+                cur.execute(
+                    self._q("DELETE FROM screening_cases WHERE expires_at < ?"),
+                    (now_iso,),
+                )
+                case_count = int(cur.rowcount or 0)
                 conn.commit()
-                return count
+                return inference_count + case_count
             finally:
                 conn.close()
 
@@ -872,9 +897,23 @@ class DatabaseRepository:
         self,
         case_id: str,
         analysis_out: Dict[str, Any],
+        eye_laterality: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        # Serialize read-modify-write case snapshots within this API process.
+        # The bilateral client also submits OD then OS sequentially.
+        with self._case_update_lock:
+            return self._update_case_from_analysis_locked(case_id, analysis_out, eye_laterality)
+
+    def _update_case_from_analysis_locked(
+        self,
+        case_id: str,
+        analysis_out: Dict[str, Any],
+        eye_laterality: Optional[str] = None,
     ) -> Dict[str, Any]:
         cid = self._validate_case_id(case_id)
         self.create_case(case_id=cid)
+        current_case = self.get_case(cid) or {}
+        laterality = eye_laterality if eye_laterality in {"OD", "OS", "OU", "Unspecified"} else current_case.get("eye_laterality", "Unspecified")
         screening = analysis_out.get("screening") or {}
         dr = analysis_out.get("diabetic_retinopathy") or {}
         seg = analysis_out.get("segmentation") or {}
@@ -893,6 +932,7 @@ class DatabaseRepository:
 
         snapshot = {
             "case_id": cid,
+            "eye_laterality": laterality,
             "request_id": analysis_out.get("request_id"),
             "analysis_date": datetime.now(timezone.utc).isoformat(),
             "image_sha256": analysis_out.get("image_sha256"),
@@ -923,12 +963,49 @@ class DatabaseRepository:
             } if dr else None,
             "optic_disc_morphology": seg.get("morphology") if seg else None,
             "recommendation": (
-                "Refer for qualified ophthalmologist evaluation and repeat imaging if quality flagged."
+                "A model flag or image-quality concern was recorded. Qualified professional review is recommended; this output is not a diagnosis."
                 if requires_review
-                else "No elevated AI screening flag detected; routine clinical follow-up as clinically indicated."
+                else "No elevated AI screening flag was observed. This does not rule out disease and does not replace assessment by a qualified eye-care professional."
             ),
             "disclaimer": analysis_out.get("disclaimer"),
         }
+
+        # Keep a per-eye map so separate OD/OS analyses cannot overwrite each other.
+        previous_snapshot = current_case.get("report_snapshot") or {}
+        eye_reports = {}
+        if isinstance(previous_snapshot, dict):
+            existing_eye_reports = previous_snapshot.get("eye_reports")
+            if isinstance(existing_eye_reports, dict):
+                eye_reports.update(existing_eye_reports)
+            elif previous_snapshot.get("request_id"):
+                previous_eye = previous_snapshot.get("eye_laterality") or current_case.get("eye_laterality")
+                if previous_eye in {"OD", "OS"}:
+                    eye_reports[previous_eye] = {
+                        key: value for key, value in previous_snapshot.items() if key != "eye_reports"
+                    }
+        if laterality in {"OD", "OS"}:
+            eye_reports[laterality] = snapshot
+        snapshot_bundle = dict(snapshot)
+        snapshot_bundle["eye_reports"] = eye_reports
+        snapshot_bundle["latest_eye_laterality"] = laterality
+
+        def _eye_report_requires_review(report: Dict[str, Any]) -> bool:
+            glaucoma = report.get("glaucoma_screening") or {}
+            diabetic_retinopathy = report.get("diabetic_retinopathy") or {}
+            return bool(
+                glaucoma.get("abstained")
+                or glaucoma.get("requires_human_review")
+                or (
+                    diabetic_retinopathy.get("icdr_grade") is not None
+                    and int(diabetic_retinopathy.get("icdr_grade", 0)) >= 2
+                )
+            )
+
+        any_eye_requires_review = requires_review or any(
+            _eye_report_requires_review(report or {}) for report in eye_reports.values()
+        )
+        aggregate_status = "review_required" if any_eye_requires_review else status
+        stored_laterality = "OU" if {"OD", "OS"}.issubset(eye_reports.keys()) else laterality
 
         now_s = datetime.now(timezone.utc).isoformat()
         with self._lock:
@@ -938,19 +1015,20 @@ class DatabaseRepository:
                 cur.execute(
                     self._q(
                         """UPDATE screening_cases
-                        SET status = ?, latest_request_id = ?, quality_grade = ?,
+                        SET eye_laterality = ?, status = ?, latest_request_id = ?, quality_grade = ?,
                             glaucoma_probability = ?, dr_grade_label = ?,
                             requires_human_review = ?, report_snapshot_json = ?, updated_at = ?
                         WHERE case_id = ?"""
                     ),
                     (
-                        status,
+                        stored_laterality,
+                        aggregate_status,
                         analysis_out.get("request_id"),
                         quality_grade,
                         glaucoma_prob,
                         dr_label,
-                        1 if requires_review else 0,
-                        json.dumps(snapshot),
+                        1 if any_eye_requires_review else 0,
+                        json.dumps(snapshot_bundle),
                         now_s,
                         cid,
                     ),

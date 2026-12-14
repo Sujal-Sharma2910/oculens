@@ -17,16 +17,16 @@ export const DiabeticRetinopathyCard: React.FC<Props> = ({ dr }) => {
     dr.icdr_grade >= 3 ? "high" : dr.icdr_grade === 2 || refPct >= 50 ? "warn" : "low";
   const referralLabel =
     dr.icdr_grade >= 3
-      ? "Urgent Referral Advised"
+      ? "Higher-Priority AI Signal"
       : dr.icdr_grade === 2 || refPct >= 50
-        ? "Referable DR Detected"
-        : "Non-Referable";
+        ? "AI Screening Signal"
+        : "No Configured AI Flag";
 
   return (
     <div className="risk-hero" style={{ marginTop: 14 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
         <div style={{ minWidth: 0 }}>
-          <div className="kpi-label">Diabetic Retinopathy · ICDR Stage</div>
+          <div className="kpi-label">Diabetic Retinopathy · Model-Estimated ICDR Category</div>
           <div className={`risk-score ${tone}`} style={{ fontSize: "1.45rem", marginTop: 2 }}>
             {dr.icdr_grade_label}
           </div>
@@ -37,16 +37,16 @@ export const DiabeticRetinopathyCard: React.FC<Props> = ({ dr }) => {
             <span className="badge badge-teal">Grade {dr.icdr_grade} / 4</span>
           </div>
         </div>
-        <RiskRing valuePct={refPct} tone={tone} label="Referable" size={86} />
+        <RiskRing valuePct={refPct} tone={tone} label="Model score" size={86} />
       </div>
 
       <div className="mini-stats" style={{ marginTop: 14, gridTemplateColumns: "1fr 1fr" }}>
         <div className="mini-stat">
-          <div className="mini-stat-label">Referable DR (&ge; Moderate)</div>
+          <div className="mini-stat-label">Model score for referable DR</div>
           <div className="mini-stat-val">{refPct.toFixed(1)}%</div>
         </div>
         <div className="mini-stat">
-          <div className="mini-stat-label">Vision-Threatening (&ge; Severe)</div>
+          <div className="mini-stat-label">Model score for higher-grade DR</div>
           <div className="mini-stat-val">{vtPct.toFixed(1)}%</div>
         </div>
       </div>
@@ -93,6 +93,9 @@ export const DiabeticRetinopathyCard: React.FC<Props> = ({ dr }) => {
             </div>
           );
         })}
+      </div>
+      <div style={{ marginTop: 10, fontSize: "0.72rem", color: "var(--text-muted, #64748b)" }}>
+        Model-generated screening estimates only. These scores and categories are not a diagnosis and require professional interpretation.
       </div>
     </div>
   );

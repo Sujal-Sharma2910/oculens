@@ -32,6 +32,7 @@ class InferenceService:
         use_tta: bool = False,
         include_gradcam: bool = True,
         case_id: Optional[str] = None,
+        eye_laterality: Optional[str] = None,
     ) -> Dict[str, Any]:
         t0 = time.perf_counter()
         validated = validate_and_decode_image(
@@ -150,6 +151,8 @@ class InferenceService:
             "disclaimer": RESEARCH_DISCLAIMER,
         }
         if case_id:
-            updated_case = self.repo.update_case_from_analysis(case_id, response_payload)
+            updated_case = self.repo.update_case_from_analysis(
+                case_id, response_payload, eye_laterality=eye_laterality
+            )
             response_payload["case_id"] = updated_case["case_id"]
         return response_payload

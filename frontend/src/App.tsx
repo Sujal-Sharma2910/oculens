@@ -294,7 +294,7 @@ export default function App() {
       `Case ID: ${caseId.trim() || "Unassigned"} | Eye: ${laterality} | Request: ${analysis.request_id}`,
       `Image: ${analysis.image_width}x${analysis.image_height} ${analysis.image_format} | SHA-256: ${analysis.image_sha256.slice(0, 16)}`,
       s
-        ? `Calibrated Glaucoma Probability: ${(s.calibrated_probability * 100).toFixed(1)}% (Threshold: ${s.threshold_used.toFixed(2)})`
+        ? `Calibrated Glaucoma Model Score: ${(s.calibrated_probability * 100).toFixed(1)}% (Configured threshold: ${s.threshold_used.toFixed(2)})`
         : "Screening: Not executed",
       s ? `Screening Status: ${s.abstained ? "ABSTAINED" : s.screening_category}` : "",
       s && s.abstained ? `Abstention Reasons: ${s.abstention_reasons.map(humanizeReason).join("; ")}` : "",
@@ -649,12 +649,12 @@ export default function App() {
               <div>
                 <h1>Multi-Disease Retinal Screening</h1>
                 <p>
-                  Upload a color fundus photograph for calibrated glaucoma risk, 5-stage ICDR diabetic retinopathy
-                  grading, and automated optic disc &amp; cup measurements.
+                  Upload a color fundus photograph for glaucoma model scoring, model-estimated 5-stage ICDR diabetic retinopathy
+                  categorization, and automated optic disc &amp; cup segmentation measurements.
                 </p>
               </div>
               <div className="hero-pills">
-                <span className="hero-pill">Glaucoma Risk</span>
+                <span className="hero-pill">Glaucoma Model Score</span>
                 <span className="hero-pill">Diabetic Retinopathy (ICDR 0–4)</span>
                 <span className="hero-pill">Optic Disc &amp; Cup CDR</span>
               </div>
@@ -997,12 +997,12 @@ export default function App() {
                   <div>
                     <h2 className="panel-title">Clinical-Research Screening Readout</h2>
                     <p className="panel-subtitle">
-                      Calibrated ensemble risk, optic nerve head geometry, and Stage-0 quality scorecard.
+                      Calibrated ensemble model score, optic nerve head segmentation measurements, and Stage-0 quality scorecard.
                     </p>
                   </div>
                   {screening && (
                     <span className={categoryBadgeClass(screening.screening_category, screening.abstained)}>
-                      {screening.abstained ? "Quality Review Needed" : screening.screening_category === "elevated_screening_score" ? "Elevated Risk" : "Low Risk"}
+                      {screening.abstained ? "Quality Review Needed" : screening.screening_category === "elevated_screening_score" ? "Elevated AI Score" : "No Elevated AI Flag"}
                     </span>
                   )}
                 </div>
@@ -1027,20 +1027,21 @@ export default function App() {
                       <div className="pipeline-step">
                         <div className="step-num">02</div>
                         <div>
-                          <div className="step-title">Glaucoma Risk &amp; Optic Nerve Head Assessment</div>
+                          <div className="step-title">Glaucoma Model Screening &amp; Optic Nerve Head Measurements</div>
                           <div className="step-desc">
-                            Estimates glaucoma risk alongside automated Optic Disc &amp; Cup contours and vertical,
-                            horizontal, and area Cup-to-Disc Ratios (CDR).
+                            Produces a research model score alongside automated Optic Disc &amp; Cup contours and
+                            segmentation-derived vertical, horizontal, and area Cup-to-Disc measurements. These outputs
+                            are not a diagnosis.
                           </div>
                         </div>
                       </div>
                       <div className="pipeline-step">
                         <div className="step-num">03</div>
                         <div>
-                          <div className="step-title">Diabetic Retinopathy Grading (ICDR 0–4)</div>
+                          <div className="step-title">Diabetic Retinopathy — Model-Estimated ICDR Category</div>
                           <div className="step-desc">
-                            Grades diabetic retinopathy from No DR to Proliferative DR, highlighting Referable (&ge;
-                            Moderate) and Vision-Threatening (&ge; Severe) risk with 1-click PDF export.
+                            Estimates an ICDR category from No DR to Proliferative DR and displays model scores for
+                            referable and higher-grade categories. These are research outputs, not clinical findings.
                           </div>
                         </div>
                       </div>
@@ -1106,15 +1107,15 @@ export default function App() {
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
                           <div>
                             <div className="kpi-label">
-                              Glaucoma Risk Assessment
+                              Glaucoma Model Screening Output
                               {laterality !== "UNASSIGNED" ? ` · ${laterality}` : ""}
                             </div>
                             <div className={`risk-score ${riskTone}`} style={{ fontSize: "1.55rem", marginTop: 2 }}>
                               {screening.abstained
                                 ? "Quality Review"
                                 : screening.screening_category === "elevated_screening_score"
-                                  ? "Elevated Risk"
-                                  : "Low Risk"}
+                                  ? "Elevated AI Score"
+                                  : "No Elevated AI Flag"}
                             </div>
                             <div style={{ marginTop: 8 }}>
                               <span
@@ -1129,15 +1130,15 @@ export default function App() {
                                 {screening.abstained
                                   ? "Retake / Manual Review"
                                   : screening.screening_category === "elevated_screening_score"
-                                    ? "Ophthalmology Review Advised"
-                                    : "Routine Follow-Up"}
+                                    ? "Professional Interpretation Recommended"
+                                    : "No Elevated AI Flag"}
                               </span>
                             </div>
                           </div>
                           <RiskRing
                             valuePct={probPct}
                             tone={riskTone === "high" ? "high" : riskTone === "abstain" ? "warn" : "low"}
-                            label="Glaucoma"
+                            label="Model score"
                             size={86}
                           />
                         </div>
@@ -1170,12 +1171,7 @@ export default function App() {
                             <div
                               className="mini-stat-val"
                               style={{
-                                color:
-                                  vcdr !== null && vcdr >= 0.65
-                                    ? "var(--rose)"
-                                    : vcdr !== null && vcdr >= 0.5
-                                      ? "var(--amber)"
-                                      : "var(--accent-bright)",
+                                color: "var(--accent-bright)",
                               }}
                             >
                               {fmt(vcdr, 3)}
@@ -1194,9 +1190,9 @@ export default function App() {
                         {vcdr !== null && (
                           <div className="cdr-ref-box">
                             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem" }}>
-                              <span style={{ fontWeight: 600 }}>vCDR Reference Scale (Research Context)</span>
+                              <span style={{ fontWeight: 600 }}>Segmentation-Derived vCDR Estimate (Research)</span>
                               <span className="mono" style={{ color: "var(--text-secondary)" }}>
-                                {vcdr >= 0.65 ? "Elevated (≥0.65)" : vcdr >= 0.5 ? "Borderline (0.50–0.65)" : "Typical (<0.50)"}
+                                {fmt(vcdr, 3)} · not a clinical interpretation
                               </span>
                             </div>
                             <div className="cdr-ref-track">
@@ -1204,8 +1200,9 @@ export default function App() {
                             </div>
                             <div className="gauge-labels">
                               <span>0.00</span>
+                              <span>0.25</span>
                               <span>0.50</span>
-                              <span>0.65</span>
+                              <span>0.75</span>
                               <span>1.00</span>
                             </div>
                           </div>
@@ -1219,13 +1216,13 @@ export default function App() {
                         className="btn-secondary"
                         onClick={() => openClinicalPdfReport({ caseId, laterality, single: analysis })}
                       >
-                        Export Clinical PDF Report
+                        Export AI Research Report
                       </button>
                       <button type="button" className="btn-secondary" onClick={() => setTab("overview")}>
                         Technical Diagnostics &rarr;
                       </button>
                       <button type="button" className="btn-secondary" onClick={handleCopyClinicalSummary}>
-                        {copiedSummary ? "Copied Summary!" : "Copy Clinical Note"}
+                        {copiedSummary ? "Copied Summary!" : "Copy Research Summary"}
                       </button>
                     </div>
 
@@ -1336,10 +1333,10 @@ export default function App() {
               <section className="panel">
                 <div className="panel-header">
                   <div>
-                    <h2 className="panel-title">PAPILA Zero-Shot Clinical Monotonicity</h2>
+                    <h2 className="panel-title">PAPILA External-Cohort Score Trend (Research)</h2>
                     <p className="panel-subtitle">
-                      Untouched Spanish external cohort (n=420 definite + 68 suspects held strictly separate). Mean
-                      calibrated risk scales monotonically with clinical severity.
+                      Spanish external cohort (420 definite-label cases; 68 suspects shown separately). This is an
+                      exploratory cohort-level score trend, not a diagnostic or clinical severity assessment.
                     </p>
                   </div>
                   <span className="badge badge-info">External Cohort</span>

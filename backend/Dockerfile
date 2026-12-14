@@ -20,6 +20,8 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY src /app/src
 COPY backend /app/backend
 COPY configs /app/configs
+COPY experiments /app/experiments
+RUN python -c "from src.data.preprocessing import PreprocessConfig, preprocess_fundus_rgb; from src.data.validation import compute_basic_image_quality" || (echo 'ERROR: required first-party src/data package is missing; restore it before building the backend image' && exit 1)
 
 EXPOSE 8000
 

@@ -4,7 +4,7 @@
   "verified_count": 68,
   "warning_count": 2,
   "mismatch_count": 0,
-  "all_verified": true,
+  "all_verified": false,
   "checkpoints": [
     {
       "checkpoint_name": "exp001_resnet50_384_weighted_bce_best.pt",

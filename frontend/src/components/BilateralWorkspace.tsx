@@ -31,11 +31,16 @@ export const BilateralWorkspace: React.FC<Props> = ({
     setRunning(true);
     setErr(null);
     try {
-      const [rOd, rOs] = await Promise.all([
-        apiClient.analyzeFundus(odFile, { threshold, useTta, includeGradcam, includeSegmentation }),
-        apiClient.analyzeFundus(osFile, { threshold, useTta, includeGradcam, includeSegmentation }),
-      ]);
+      // Keep writes to the shared case ID sequential. The backend maintains one
+      // case snapshot, so concurrent OD/OS updates could otherwise race and lose
+      // one eye's report snapshot. Each request still has its own eye laterality.
+      const rOd = await apiClient.analyzeFundus(odFile, {
+        threshold, useTta, includeGradcam, includeSegmentation, caseId, eyeLaterality: "OD",
+      });
       setOdRes(rOd);
+      const rOs = await apiClient.analyzeFundus(osFile, {
+        threshold, useTta, includeGradcam, includeSegmentation, caseId, eyeLaterality: "OS",
+      });
       setOsRes(rOs);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Bilateral analysis failed.");
@@ -96,7 +101,7 @@ export const BilateralWorkspace: React.FC<Props> = ({
         {s && (
           <div className="mini-stats">
             <div className="mini-stat">
-              <div className="mini-stat-label">Glaucoma Prob</div>
+              <div className="mini-stat-label">Glaucoma Model Score</div>
               <div className="mini-stat-val">
                 {s.abstained ? "Abstained" : `${(s.calibrated_probability * 100).toFixed(1)}%`}
               </div>
@@ -123,7 +128,7 @@ export const BilateralWorkspace: React.FC<Props> = ({
         <div>
           <h2 className="panel-title">Bilateral Eye Comparison (OD + OS)</h2>
           <p className="panel-subtitle">
-            Upload Right Eye (OD) and Left Eye (OS) fundus scans together to screen Glaucoma + DR side-by-side and flag inter-eye asymmetry (vCDR &Delta; &ge; 0.20).
+            Upload Right Eye (OD) and Left Eye (OS) fundus scans together for side-by-side AI research screening. The displayed asymmetry thresholds are exploratory indicators, not validated clinical cutoffs.
           </p>
         </div>
         {odRes && osRes && (
@@ -185,11 +190,11 @@ export const BilateralWorkspace: React.FC<Props> = ({
             }}
           >
             <div style={{ fontWeight: 700, marginBottom: 6 }}>
-              {hasAsymmetryFlag ? "Inter-Eye Asymmetry Flag Detected" : "Inter-Eye Symmetry Within Typical Range"}
+              {hasAsymmetryFlag ? "Exploratory Inter-Eye Difference Flag" : "No Configured Research Threshold Exceeded"}
             </div>
             <div className="mini-stats">
               <div className="mini-stat">
-                <div className="mini-stat-label">vCDR Asymmetry |OD - OS|</div>
+                <div className="mini-stat-label">Research vCDR Difference |OD - OS|</div>
                 <div className="mini-stat-val">
                   {vDelta !== null ? vDelta.toFixed(3) : "—"} {vDelta !== null && vDelta >= 0.2 ? "(!)" : ""}
                 </div>

@@ -15,9 +15,9 @@ export function buildClinicalImpression(res: AnalyzeResponse): ClinicalImpressio
   if (s?.abstained) {
     return {
       level: "quality",
-      headline: "Image Quality Insufficient — Retake Recommended",
+      headline: "Image Quality Gate — Human Review Needed",
       summary:
-        "Automated gradability checks flagged this scan for quality review. Please recapture a centered, well-focused fundus photograph or perform direct slit-lamp/ophthalmoscopy review.",
+        "Automated image-quality checks marked this scan as unsuitable for the current model workflow. The model result is withheld. A suitable image or assessment by a qualified eye-care professional is needed.",
     };
   }
 
@@ -25,53 +25,49 @@ export function buildClinicalImpression(res: AnalyzeResponse): ClinicalImpressio
   const glPct = s ? (s.calibrated_probability * 100).toFixed(1) : null;
   const drGrade = dr?.icdr_grade ?? 0;
   const drRefPct = dr ? (dr.referable_dr_probability * 100).toFixed(1) : null;
-  const drUrgent = drGrade >= 3 || (dr !== undefined && dr !== null && dr.vt_dr_probability >= 0.5);
+  const drHigherPriority = drGrade >= 3 || (dr !== undefined && dr !== null && dr.vt_dr_probability >= 0.5);
   const drReferable = drGrade >= 2 || (dr !== undefined && dr !== null && dr.referable_dr_probability >= 0.5);
 
   const vcdrClause =
     vcdr !== undefined && vcdr !== null && !Number.isNaN(vcdr)
-      ? vcdr >= 0.65
-        ? `with elevated vCDR (${vcdr.toFixed(3)})`
-        : vcdr >= 0.5
-          ? `with borderline vCDR (${vcdr.toFixed(3)})`
-          : `with typical vCDR (${vcdr.toFixed(3)})`
+      ? `; segmentation-derived vCDR estimate ${vcdr.toFixed(3)} (research measurement, not a clinical interpretation)`
       : "";
 
-  if (drUrgent) {
+  if (drHigherPriority) {
     return {
-      level: "urgent",
-      headline: "Urgent Ophthalmology Referral Advised",
-      summary: `Vision-threatening Diabetic Retinopathy suspected (${dr?.icdr_grade_label}, Referable DR ${drRefPct}%). Glaucoma risk ${glElevated ? `elevated (${glPct}%)` : `low (${glPct}%)`} ${vcdrClause}.`.replace(/\s+\./g, "."),
+      level: "review",
+      headline: "Higher-Priority AI Signal — Professional Interpretation Recommended",
+      summary: `The AI model produced a higher-priority diabetic retinopathy screening signal (${dr?.icdr_grade_label}, model score ${drRefPct}%). This is not a diagnosis; qualified professional review is recommended. Glaucoma model score ${glElevated ? `elevated (${glPct}%)` : `below the configured threshold (${glPct}%)`} ${vcdrClause}.`.replace(/\s+\./g, "."),
     };
   }
 
   if (drReferable && glElevated) {
     return {
-      level: "urgent",
-      headline: "Multi-Disease Ophthalmology Referral Advised",
-      summary: `Both Referable Diabetic Retinopathy (${dr?.icdr_grade_label}, ${drRefPct}%) and elevated Glaucoma risk (${glPct}%) detected ${vcdrClause}.`.replace(/\s+\./g, "."),
+      level: "review",
+      headline: "Multiple AI Screening Flags — Professional Interpretation Recommended",
+      summary: `The model flagged both diabetic retinopathy (${dr?.icdr_grade_label}, score ${drRefPct}%) and glaucoma model score (${glPct}%). These are research screening outputs, not diagnoses. Professional review is recommended ${vcdrClause}.`.replace(/\s+\./g, "."),
     };
   }
 
   if (drReferable) {
     return {
       level: "review",
-      headline: "Ophthalmology Review Advised — Referable DR Detected",
-      summary: `${dr?.icdr_grade_label} detected (Referable DR ${drRefPct}%). Glaucoma risk is low (${glPct}%) ${vcdrClause}.`.replace(/\s+\./g, "."),
+      headline: "DR Screening Signal — Professional Review Recommended",
+      summary: `The model produced a diabetic retinopathy screening signal (${dr?.icdr_grade_label}, score ${drRefPct}%). This does not establish a diagnosis. Glaucoma model score is below the configured threshold (${glPct}%) ${vcdrClause}.`.replace(/\s+\./g, "."),
     };
   }
 
   if (glElevated) {
     return {
       level: "review",
-      headline: "Ophthalmology Review Advised — Elevated Glaucoma Risk",
-      summary: `Elevated Glaucoma risk (${glPct}%) ${vcdrClause}. Diabetic Retinopathy screening is non-referable (${dr?.icdr_grade_label || "No DR"}).`.replace(/\s+\./g, "."),
+      headline: "Glaucoma Screening Signal — Professional Review Recommended",
+      summary: `The glaucoma model score is above the configured screening threshold (${glPct}%) ${vcdrClause}. Diabetic retinopathy model output: ${dr?.icdr_grade_label || "not available"}. This is not a diagnosis; professional interpretation is required.`.replace(/\s+\./g, "."),
     };
   }
 
   return {
     level: "routine",
-    headline: "Routine Screening Follow-Up",
-    summary: `No referable Glaucoma (${glPct}%) or Diabetic Retinopathy (${dr?.icdr_grade_label || "No DR"}) detected ${vcdrClause}.`.replace(/\s+\./g, "."),
+    headline: "No Elevated AI Screening Signal",
+    summary: `No elevated AI screening signal was observed at the configured threshold (glaucoma model score ${glPct}%; diabetic retinopathy model output ${dr?.icdr_grade_label || "not available"}). This does not rule out disease and does not replace assessment by a qualified eye-care professional ${vcdrClause}.`.replace(/\s+\./g, "."),
   };
 }

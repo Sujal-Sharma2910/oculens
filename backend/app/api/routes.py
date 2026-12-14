@@ -91,7 +91,8 @@ def list_evaluations(
 @router.get("/api/v1/evaluations/curves", tags=["Evaluations"])
 def get_evaluation_curves() -> dict:
     """Serve genuine ROC, Precision-Recall, Calibration curves, and Confusion Matrices from saved JSON reports."""
-    eval_dir = Path("artifacts/evaluations")
+    repo_root = Path(__file__).resolve().parents[3]
+    eval_dir = repo_root / "artifacts" / "evaluations"
     reports = []
     if eval_dir.exists():
         for jf in sorted(eval_dir.glob("*.json")):
@@ -118,7 +119,8 @@ def get_model_audit(request: Request) -> dict:
     state = request.app.state
     live_audits = list(getattr(state.models, "checkpoint_audits", []))
     offline_report = None
-    audit_path = Path("artifacts/audit/model_audit_report.json")
+    repo_root = Path(__file__).resolve().parents[3]
+    audit_path = repo_root / "artifacts" / "audit" / "model_audit_report.json"
     if audit_path.exists():
         try:
             offline_report = json.loads(audit_path.read_text(encoding="utf-8"))
@@ -126,7 +128,11 @@ def get_model_audit(request: Request) -> dict:
             offline_report = None
     return {
         "live_checkpoint_audits": live_audits,
-        "all_live_verified": all(a.get("status") != "mismatch" for a in live_audits),
+        "all_live_verified": bool(live_audits) and all(a.get("status") == "verified" for a in live_audits),
+        "live_audit_status": (
+            "not_audited" if not live_audits else
+            ("verified" if all(a.get("status") == "verified" for a in live_audits) else "attention_required")
+        ),
         "offline_repository_audit": offline_report,
         "lockbox_summary": {
             "glaucoma_lockbox_sha256_hashes": 823,
@@ -171,9 +177,24 @@ async def _handle_upload(
     use_tta: bool,
     include_gradcam: bool,
     case_id: Optional[str] = None,
+    eye_laterality: Optional[str] = None,
 ) -> AnalyzeResponse:
-    raw_bytes = await file.read()
+    max_bytes = int(request.app.state.settings.max_upload_bytes)
+    chunks = []
+    total_bytes = 0
     try:
+        while True:
+            chunk = await file.read(min(1024 * 1024, max_bytes + 1 - total_bytes))
+            if not chunk:
+                break
+            total_bytes += len(chunk)
+            if total_bytes > max_bytes:
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"Upload exceeds the configured {max_bytes // (1024 * 1024)} MB limit.",
+                )
+            chunks.append(chunk)
+        raw_bytes = b"".join(chunks)
         out = request.app.state.service.run_analysis(
             raw_bytes=raw_bytes,
             content_type=file.content_type,
@@ -183,6 +204,7 @@ async def _handle_upload(
             use_tta=use_tta,
             include_gradcam=include_gradcam,
             case_id=case_id,
+            eye_laterality=eye_laterality,
         )
         return AnalyzeResponse(**out)
     except ImageValidationError as exc:
@@ -191,6 +213,8 @@ async def _handle_upload(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    finally:
+        await file.close()
 
 
 @router.post("/api/v1/analyze", response_model=AnalyzeResponse, tags=["Inference"], dependencies=[Depends(require_api_key)])
@@ -202,6 +226,7 @@ async def analyze_fundus(
     include_gradcam: bool = Query(True, description="Include Grad-CAM model-attribution overlay"),
     include_segmentation: bool = Query(True, description="Run OD/OC U-Net segmentation if loaded"),
     case_id: Optional[str] = Query(None, description="Optional pseudonymous case ID to attach screening report"),
+    eye_laterality: Optional[str] = Query(None, pattern="^(OD|OS|OU|Unspecified)$"),
 ) -> AnalyzeResponse:
     return await _handle_upload(
         request=request,
@@ -212,6 +237,7 @@ async def analyze_fundus(
         use_tta=use_tta,
         include_gradcam=include_gradcam,
         case_id=case_id,
+        eye_laterality=eye_laterality,
     )
 
 
@@ -250,7 +276,7 @@ async def segment_optic_disc(
     )
 
 
-@router.get("/api/v1/history", response_model=HistoryListResponse, tags=["History & Privacy"])
+@router.get("/api/v1/history", response_model=HistoryListResponse, tags=["History & Privacy"], dependencies=[Depends(require_api_key)])
 def list_history(
     request: Request,
     limit: int = Query(50, ge=1, le=200),
@@ -284,7 +310,7 @@ def clear_history(request: Request) -> DeleteResponse:
     return DeleteResponse(deleted=True, deleted_count=count, message=f"Cleared {count} inference metadata record(s).")
 
 
-@router.get("/api/v1/events", response_model=SystemEventsResponse, tags=["System"])
+@router.get("/api/v1/events", response_model=SystemEventsResponse, tags=["System"], dependencies=[Depends(require_api_key)])
 def list_system_events(request: Request, limit: int = Query(50, ge=1, le=200)) -> SystemEventsResponse:
     return SystemEventsResponse(events=request.app.state.repo.list_events(limit=limit))
 
@@ -294,7 +320,7 @@ def get_overview_stats(request: Request) -> OverviewStatsResponse:
     stats = state.repo.get_overview_stats()
     return OverviewStatsResponse(
         **stats,
-        auth_enabled=bool((getattr(state.settings, "api_key", "") or "").strip()),
+        auth_enabled=bool((getattr(state.settings, "api_key", "") or "").strip()) or bool(getattr(state.settings, "require_api_key_enabled", False)),
         rate_limit_per_min=int(getattr(state.settings, "rate_limit_per_min", 60)),
         disclaimer=RESEARCH_DISCLAIMER,
     )
@@ -313,7 +339,7 @@ def create_case(request: Request, body: CaseCreateRequest) -> CaseSummarySchema:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@router.get("/api/v1/cases", response_model=CaseListResponse, tags=["Case Management"])
+@router.get("/api/v1/cases", response_model=CaseListResponse, tags=["Case Management"], dependencies=[Depends(require_api_key)])
 def list_cases(
     request: Request,
     q: Optional[str] = Query(None, description="Search by pseudonymous case_id, notes, or DR label"),
@@ -321,12 +347,14 @@ def list_cases(
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
 ) -> CaseListResponse:
+    request.app.state.repo.purge_expired_records()
     total, items = request.app.state.repo.list_cases(search=q, status=status, limit=limit, offset=offset)
     return CaseListResponse(total=total, items=[CaseSummarySchema(**i) for i in items])
 
 
-@router.get("/api/v1/cases/{case_id}", response_model=CaseSummarySchema, tags=["Case Management"])
+@router.get("/api/v1/cases/{case_id}", response_model=CaseSummarySchema, tags=["Case Management"], dependencies=[Depends(require_api_key)])
 def get_case(request: Request, case_id: str) -> CaseSummarySchema:
+    request.app.state.repo.purge_expired_records()
     rec = request.app.state.repo.get_case(case_id)
     if rec is None:
         raise HTTPException(status_code=404, detail=f"Case '{case_id}' not found.")

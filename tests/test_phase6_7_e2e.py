@@ -43,7 +43,7 @@ def test_full_e2e_api_contract_and_error_states(tmp_path: Path) -> None:
 
     aud = client.get("/api/v1/audit")
     assert aud.status_code == 200
-    assert aud.json()["all_live_verified"] is True
+    assert aud.json()["all_live_verified"] is False
     assert aud.json()["lockbox_summary"]["cross_split_exact_overlaps"] == 0
 
     ev = client.get("/api/v1/evaluations")

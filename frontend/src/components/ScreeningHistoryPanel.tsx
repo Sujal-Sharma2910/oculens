@@ -2,6 +2,15 @@ import React, { useEffect, useState } from "react";
 import { apiClient } from "../api/client";
 import type { CaseSummary, HistoryListResponse } from "../types/api";
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 interface ScreeningHistoryPanelProps {
   history: HistoryListResponse | null;
   onSelectCaseForScreening: (caseId: string, laterality: "OD" | "OS" | "OU" | "Unspecified") => void;
@@ -13,11 +22,22 @@ function exportCaseHtmlReport(c: CaseSummary): void {
   const qa = (snap.quality_assessment || {}) as Record<string, unknown>;
   const gl = (snap.glaucoma_screening || {}) as Record<string, unknown>;
   const dr = (snap.diabetic_retinopathy || {}) as Record<string, unknown>;
+  const eyeReports = (snap.eye_reports || {}) as Record<string, Record<string, unknown>>;
+  const eyeReportsHtml = Object.entries(eyeReports).map(([eye, report]) => {
+    const glaucoma = (report.glaucoma_screening || {}) as Record<string, unknown>;
+    const diabetic = (report.diabetic_retinopathy || {}) as Record<string, unknown>;
+    const probability = glaucoma.calibrated_probability;
+    const drLabel = diabetic.icdr_grade_label;
+    return `<div class="card"><div class="lbl">${escapeHtml(eye === "OD" ? "Right eye (OD)" : eye === "OS" ? "Left eye (OS)" : eye)}</div>
+      <div class="val">Glaucoma model score: ${probability !== undefined && probability !== null ? `${(Number(probability) * 100).toFixed(1)}%` : "—"}</div>
+      <div>DR model output: ${escapeHtml(drLabel || "Not available")}</div>
+      <div>Request: ${escapeHtml(report.request_id || "—")}</div></div>`;
+  }).join("");
 
   const win = window.open("", "_blank", "width=860,height=920");
   if (!win) return;
   const html = `<!doctype html>
-<html><head><meta charset="utf-8"><title>OcuLens AI Case Report - ${c.case_id}</title>
+<html><head><meta charset="utf-8"><title>OcuLens AI Case Report - ${escapeHtml(c.case_id)}</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; margin: 32px; line-height: 1.5; }
   h1 { font-size: 20px; margin: 0 0 4px; }
@@ -30,19 +50,20 @@ function exportCaseHtmlReport(c: CaseSummary): void {
   @media print { .no-print { display: none; } }
 </style></head><body>
   <div style="display:flex;justify-content:space-between;align-items:center;">
-    <div><h1>OcuLens AI — Clinical Screening Report Snapshot</h1>
-    <div class="sub">Pseudonymous Case ID: <strong>${c.case_id}</strong> · Laterality: ${c.eye_laterality} · Updated: ${new Date(c.updated_at).toLocaleString()}</div></div>
+    <div><h1>OcuLens AI — AI Research Screening Summary</h1>
+    <div class="sub">Pseudonymous Case ID: <strong>${escapeHtml(c.case_id)}</strong> · Laterality: ${escapeHtml(c.eye_laterality)} · Updated: ${escapeHtml(new Date(c.updated_at).toLocaleString())}</div></div>
     <button class="no-print" onclick="window.print()" style="padding:8px 14px;cursor:pointer;">Print / Save PDF</button>
   </div>
   <div class="grid">
-    <div class="card"><div class="lbl">Image Quality Assessment</div><div class="val">${String(qa.grade || c.quality_grade || "Not assessed").toUpperCase()}</div><div>Sharpness (Laplacian): ${qa.laplacian_var ?? "—"} · Contrast: ${qa.rms_contrast ?? "—"}</div></div>
-    <div class="card"><div class="lbl">Human Review Status</div><div class="val">${c.requires_human_review ? "Specialist Review Recommended" : "Routine Follow-Up"}</div><div>Case Status: ${c.status}</div></div>
-    <div class="card"><div class="lbl">Glaucoma Screening</div><div class="val">${gl.calibrated_probability !== undefined ? `${(Number(gl.calibrated_probability) * 100).toFixed(1)}%` : "—"}</div><div>Category: ${String(gl.screening_category || "—")} · Confidence: ${String(gl.confidence_tier || "—")}</div></div>
-    <div class="card"><div class="lbl">Diabetic Retinopathy</div><div className="val">${String(dr.icdr_grade_label || c.dr_grade_label || "—")}</div><div>Referable DR Prob: ${dr.referable_dr_probability !== undefined ? `${(Number(dr.referable_dr_probability) * 100).toFixed(1)}%` : "—"}</div></div>
+    <div class="card"><div class="lbl">Image Quality Assessment</div><div class="val">${escapeHtml(String(qa.grade || c.quality_grade || "Not assessed").toUpperCase())}</div><div>Sharpness (Laplacian): ${qa.laplacian_var ?? "—"} · Contrast: ${qa.rms_contrast ?? "—"}</div></div>
+    <div class="card"><div class="lbl">AI Review Flag</div><div class="val">${c.requires_human_review ? "Professional Review Recommended" : "No Additional AI Review Flag"}</div><div>Case Status: ${escapeHtml(c.status)}</div></div>
+    <div class="card"><div class="lbl">Glaucoma Screening — Model Output</div><div class="val">${gl.calibrated_probability !== undefined ? `${(Number(gl.calibrated_probability) * 100).toFixed(1)}%` : "—"}</div><div>Category: ${escapeHtml(gl.screening_category || "—")} · Model confidence tier: ${escapeHtml(gl.confidence_tier || "—")}</div></div>
+    <div class="card"><div class="lbl">Diabetic Retinopathy — Model Estimate</div><div class="val">${escapeHtml(dr.icdr_grade_label || c.dr_grade_label || "—")}</div><div>Model score for referable DR: ${dr.referable_dr_probability !== undefined ? `${(Number(dr.referable_dr_probability) * 100).toFixed(1)}%` : "—"}</div></div>
   </div>
-  <div class="card"><div class="lbl">Recommendation &amp; Limitations</div>
-    <p style="margin:6px 0;">${String(snap.recommendation || "Interpretation by a qualified ophthalmologist is required.")}</p>
-    <p style="margin:6px 0;font-size:12px;color:#475569;">${String(snap.disclaimer || "OcuLens AI is an AI-assisted screening and research prototype, not an autonomous diagnostic system.")}</p>
+  ${eyeReportsHtml ? `<h2 style="font-size:16px;margin:20px 0 8px;">Bilateral eye-level results</h2><div class="grid">${eyeReportsHtml}</div>` : ""}
+  <div class="card"><div class="lbl">AI Screening Summary &amp; Limitations</div>
+    <p style="margin:6px 0;">${escapeHtml(snap.recommendation || "Interpretation by a qualified eye-care professional is required.")}</p>
+    <p style="margin:6px 0;font-size:12px;color:#475569;">${escapeHtml(snap.disclaimer || "OcuLens AI is an AI-assisted screening and research prototype, not an autonomous diagnostic system.")} Model outputs are not diagnoses; a score below a configured threshold does not rule out disease. Interpretation by a qualified eye-care professional is required.</p>
   </div>
 </body></html>`;
   win.document.write(html);

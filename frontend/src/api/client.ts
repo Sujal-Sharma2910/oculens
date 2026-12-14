@@ -121,6 +121,7 @@ export const apiClient = {
       includeGradcam: boolean;
       includeSegmentation: boolean;
       caseId?: string;
+      eyeLaterality?: "OD" | "OS" | "OU" | "Unspecified";
     }
   ): Promise<AnalyzeResponse> => {
     const form = new FormData();
@@ -132,6 +133,7 @@ export const apiClient = {
       include_segmentation: String(options.includeSegmentation),
     });
     if (options.caseId && options.caseId.trim()) params.set("case_id", options.caseId.trim());
+    if (options.eyeLaterality) params.set("eye_laterality", options.eyeLaterality);
     return requestJson<AnalyzeResponse>(`/api/v1/analyze?${params.toString()}`, {
       method: "POST",
       body: form,

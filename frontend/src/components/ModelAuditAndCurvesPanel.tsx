@@ -8,6 +8,8 @@ interface ModelAuditAndCurvesPanelProps {
 
 export const ModelAuditAndCurvesPanel: React.FC<ModelAuditAndCurvesPanelProps> = ({ audit, curves }) => {
   const firstReport = curves?.reports?.[0];
+  const hasLiveAudits = (audit?.live_checkpoint_audits.length ?? 0) > 0;
+  const liveVerified = Boolean(audit?.all_live_verified && hasLiveAudits);
 
   return (
     <section className="stack-lg" style={{ marginTop: 16 }}>
@@ -20,8 +22,8 @@ export const ModelAuditAndCurvesPanel: React.FC<ModelAuditAndCurvesPanelProps> =
                 Verifies actual PyTorch tensor keys against declared backbone architecture &amp; experiment naming.
               </p>
             </div>
-            <span className={`badge ${audit.all_live_verified ? "badge-low" : "badge-high"}`}>
-              {audit.all_live_verified ? "All Live Checkpoints Verified" : "Mismatch Detected"}
+            <span className={`badge ${liveVerified ? "badge-low" : "badge-high"}`}>
+              {!hasLiveAudits ? "No Live Audit" : liveVerified ? "All Live Checkpoints Verified" : "Review Required"}
             </span>
           </div>
 

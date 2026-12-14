@@ -1,11 +1,15 @@
-﻿"""
+"""
 OcuLens AI — Serverless 24/7 FastAPI Backend on Modal (Free Starter: $30/mo credits, scale-to-zero).
 
 Deploy:
   1. pip install modal
   2. modal setup
-  3. modal secret create oculens-hf HF_TOKEN=<your_hf_read_or_write_token>
+  3. Create the `oculens-hf` Modal secret with HF_TOKEN, OCULENS_API_KEY, and
+     OCULENS_DATABASE_URL (a managed PostgreSQL connection string).
   4. modal deploy modal_app.py
+
+Production startup intentionally fails when durable PostgreSQL or an API key is
+not configured. See docs/PRODUCTION_HARDENING.md for the full configuration.
 """
 
 from __future__ import annotations
@@ -42,12 +46,16 @@ image = (
         "huggingface_hub",
         "scipy",
         "scikit-learn",
+        "psycopg2-binary>=2.9.9",
     )
     .env(
         {
             "OCULENS_ENV": "production",
+            "OCULENS_CORS_ORIGINS": "https://oculens-ai.vercel.app",
+            "OCULENS_REQUIRE_API_KEY": "true",
+            "OCULENS_ALLOW_PUBLIC_DEMO": "true",
+            "OCULENS_ALLOW_EPHEMERAL_DB": "true",
             "OCULENS_DATABASE_URL": "sqlite:////tmp/oculens_app.db",
-            "OCULENS_CORS_ORIGINS": "*",
             "OCULENS_MC_PASSES": "4",
             "OCULENS_HF_MODEL_REPO": HF_WEIGHTS_REPO,
             "HF_HOME": "/tmp/hf_cache",

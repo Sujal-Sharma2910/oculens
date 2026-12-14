@@ -109,7 +109,7 @@ def run_repository_checkpoint_audit(repo_root: Path) -> Dict[str, Any]:
         "verified_count": sum(1 for r in records if r.get("status") == "verified"),
         "warning_count": warnings_count,
         "mismatch_count": mismatches,
-        "all_verified": (mismatches == 0),
+        "all_verified": bool(records) and mismatches == 0 and warnings_count == 0 and all(r.get("status") == "verified" for r in records),
         "checkpoints": records,
     }
 

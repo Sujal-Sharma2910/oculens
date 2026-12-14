@@ -16,7 +16,7 @@ export const SAMPLE_CASES: SampleCase[] = [
   {
     id: "normal",
     title: "Healthy Control",
-    subtitle: "Normal Fundus · Low Risk",
+    subtitle: "Reference Fundus · Lower Model Score",
     tag: "Normal",
     tone: "low",
     fileUrl: "/samples/sample_normal.jpg",
@@ -37,8 +37,8 @@ export const SAMPLE_CASES: SampleCase[] = [
   },
   {
     id: "glaucoma",
-    title: "Glaucoma Positive",
-    subtitle: "Elevated Risk · High CDR",
+    title: "Higher-Score Example",
+    subtitle: "Higher Model Score · Segmentation Output",
     tag: "Elevated",
     tone: "high",
     fileUrl: "/samples/sample_glaucoma.jpg",

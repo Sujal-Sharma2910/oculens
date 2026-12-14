@@ -21,8 +21,8 @@ function num(v: number | null | undefined, digits = 3): string {
 
 function clinicalGlaucomaLabel(cat: string | undefined, abstained: boolean): string {
   if (abstained) return "Quality Review Needed";
-  if (cat === "elevated_screening_score") return "Elevated Risk";
-  return "Low Risk";
+  if (cat === "elevated_screening_score") return "Elevated AI Score";
+  return "No Elevated AI Flag";
 }
 
 function imageQualityLabel(lap: number | undefined, fg: number | undefined): string {
@@ -61,19 +61,19 @@ function renderEyeSection(label: string, res: AnalyzeResponse): string {
   const drReferral =
     dr &&
     (dr.icdr_grade >= 3
-      ? "Urgent Referral Advised"
+      ? "Higher-Priority AI Signal"
       : dr.icdr_grade === 2 || dr.referable_dr_probability >= 0.5
-        ? "Referable DR"
-        : "Non-Referable");
+        ? "AI Screening Signal"
+        : "No Configured AI Flag");
 
   const drHtml = dr
     ? `
       <div class="card">
-        <div class="card-title">Diabetic Retinopathy (ICDR Scale)</div>
+        <div class="card-title">Diabetic Retinopathy — Model-Estimated ICDR Category</div>
         <div class="metric-big">${esc(dr.icdr_grade_label)} <span class="badge">Grade ${dr.icdr_grade}/4 · ${esc(drReferral || "")}</span></div>
         <div class="meta-row">
-          <span><strong>Referable DR (&ge; Moderate):</strong> ${pct(dr.referable_dr_probability)}</span>
-          <span><strong>Vision-Threatening (&ge; Severe):</strong> ${pct(dr.vt_dr_probability)}</span>
+          <span><strong>Model score for referable DR:</strong> ${pct(dr.referable_dr_probability)}</span>
+          <span><strong>Model score for higher-grade DR:</strong> ${pct(dr.vt_dr_probability)}</span>
         </div>
       </div>`
     : `<div class="card"><div class="card-title">Diabetic Retinopathy</div><div class="muted">${s?.abstained ? "Deferred due to image quality." : "Not available."}</div></div>`;
@@ -81,10 +81,10 @@ function renderEyeSection(label: string, res: AnalyzeResponse): string {
   const glHtml = s
     ? `
       <div class="card">
-        <div class="card-title">Glaucoma Risk Assessment</div>
+        <div class="card-title">Glaucoma — Model Screening Output</div>
         <div class="metric-big">${s.abstained ? "REVIEW" : pct(s.calibrated_probability)} <span class="badge">${esc(glLabel)}</span></div>
         <div class="meta-row">
-          <span><strong>Image Quality:</strong> ${esc(qualLabel)}</span>
+          <span><strong>Image Quality Gate:</strong> ${esc(qualLabel)}</span>
           <span><strong>Screening Cutoff:</strong> ${pct(s.threshold_used, 0)}</span>
         </div>
       </div>`
@@ -93,21 +93,17 @@ function renderEyeSection(label: string, res: AnalyzeResponse): string {
   const vcdrNote =
     vcdr === undefined || vcdr === null
       ? ""
-      : vcdr >= 0.65
-        ? "Elevated (&ge;0.65)"
-        : vcdr >= 0.5
-          ? "Borderline (0.50–0.65)"
-          : "Within Typical Range (<0.50)";
+      : `Research measurement: ${num(vcdr, 3)} (not a clinical interpretation)`;
 
   const morphHtml = seg
     ? `
       <div class="card">
-        <div class="card-title">Optic Nerve Head Measurements</div>
+        <div class="card-title">Optic Nerve Head Segmentation Measurements (Research)</div>
         <div class="meta-row">
-          <span><strong>Vertical CDR:</strong> ${num(vcdr, 3)}</span>
-          <span><strong>Horizontal CDR:</strong> ${num(hcdr, 3)}</span>
-          <span><strong>Area CDR:</strong> ${num(acdr, 3)}</span>
-          ${vcdrNote ? `<span><strong>vCDR Context:</strong> ${vcdrNote}</span>` : ""}
+          <span><strong>Vertical CDR (segmentation estimate):</strong> ${num(vcdr, 3)}</span>
+          <span><strong>Horizontal CDR (segmentation estimate):</strong> ${num(hcdr, 3)}</span>
+          <span><strong>Area CDR (segmentation estimate):</strong> ${num(acdr, 3)}</span>
+          ${vcdrNote ? `<span><strong>vCDR (research measurement):</strong> ${vcdrNote}</span>` : ""}
         </div>
       </div>`
     : "";
@@ -165,9 +161,9 @@ export function openClinicalPdfReport(opts: {
       <div class="asym-box">
         <div class="card-title">Bilateral Inter-Eye Symmetry Summary (OD vs. OS)</div>
         <div class="meta-row">
-          <span><strong>Glaucoma Risk Difference:</strong> ${gDelta !== null ? pct(gDelta) : "—"}</span>
-          <span><strong>Vertical CDR Difference:</strong> ${vDelta !== null ? num(vDelta, 3) : "—"} ${vDelta !== null && vDelta >= 0.2 ? '<strong style="color:#b91c1c">(Notable Asymmetry &ge;0.20)</strong>' : ""}</span>
-          <span><strong>DR Stage Difference:</strong> ${dDelta !== null ? `${dDelta} ICDR grade(s)` : "—"}</span>
+          <span><strong>Difference in glaucoma model scores:</strong> ${gDelta !== null ? pct(gDelta) : "—"}</span>
+          <span><strong>Difference in segmentation-derived vCDR estimates:</strong> ${vDelta !== null ? num(vDelta, 3) : "—"} ${vDelta !== null && vDelta >= 0.2 ? '<strong style="color:#b91c1c">(exploratory threshold; not clinically validated)</strong>' : ""}</span>
+          <span><strong>Difference in model-estimated ICDR grades:</strong> ${dDelta !== null ? `${dDelta} ICDR grade(s)` : "—"}</span>
         </div>
       </div>
       ${renderEyeSection("Right Eye — OD", opts.od)}
@@ -187,7 +183,7 @@ export function openClinicalPdfReport(opts: {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>OcuLens AI Clinical Screening Report</title>
+  <title>OcuLens AI Research Screening Report</title>
   <style>
     @page { size: A4; margin: 12mm; }
     * { box-sizing: border-box; }
@@ -226,8 +222,8 @@ export function openClinicalPdfReport(opts: {
 <body>
   <header>
     <div>
-      <h1>OcuLens AI — Retinal Screening Report</h1>
-      <div class="subtitle">Glaucoma Risk · Diabetic Retinopathy (ICDR) · Optic Nerve Head Morphology</div>
+      <h1>OcuLens AI — AI Research Screening Report</h1>
+      <div class="subtitle">Glaucoma Model Score · DR Model-Estimated ICDR Category · Optic Nerve Head Segmentation</div>
     </div>
     <div class="hdr-meta">
       <div><strong>Case ID:</strong> ${esc(opts.caseId || "Unassigned")}</div>
@@ -235,7 +231,7 @@ export function openClinicalPdfReport(opts: {
     </div>
   </header>
   ${bodyHtml}
-  <div class="disclaimer"><strong>Clinical Research Notice:</strong> ${esc(disclaimer)}</div>
+  <div class="disclaimer"><strong>Research Prototype Notice:</strong> ${esc(disclaimer)} These outputs are model-generated screening signals, not diagnoses. A score below a configured threshold does not rule out disease. Interpretation by a qualified eye-care professional is required.</div>
   <script>window.onload = function() { setTimeout(function() { window.print(); }, 250); };</script>
 </body>
 </html>`);

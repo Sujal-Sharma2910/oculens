@@ -130,9 +130,9 @@ def restore_rng_states(states: Dict[str, Any]) -> None:
     try:
         import torch  # type: ignore
         if states.get("torch_cpu") is not None:
-            torch.set_rng_state(states["torch_cpu"].detach().to("cpu", dtype=torch.uint8).clone())
+            torch.set_rng_state(states["torch_cpu"].detach().to("cpu", **({"dtype": torch.uint8} if hasattr(torch, "uint8") else {})).clone())
         if states.get("torch_cuda_all") is not None and torch.cuda.is_available():
-            torch.cuda.set_rng_state_all([s.detach().to("cpu", dtype=torch.uint8).clone() for s in states["torch_cuda_all"]])
+            torch.cuda.set_rng_state_all([s.detach().to("cpu", **({"dtype": torch.uint8} if hasattr(torch, "uint8") else {})).clone() for s in states["torch_cuda_all"]])
     except ImportError:
         pass
 

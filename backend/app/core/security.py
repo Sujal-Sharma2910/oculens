@@ -1,13 +1,16 @@
 """
-OcuLens AI — Security Controls: Optional API-Key/Bearer Auth, Per-IP Rate Limiting & Security Headers.
+OcuLens AI — Security Controls: API-key enforcement, rate limiting and security headers.
 
-- Authentication:
-  When `OCULENS_API_KEY` is configured, protected endpoints require either
-  `X-API-Key: <token>` or `Authorization: Bearer <token>` (constant-time comparison).
-  When `OCULENS_API_KEY` is empty/unset (default public demo mode), auth is bypassed
-  while rate-limiting and security headers remain active.
-- Rate Limiting:
-  Thread-safe sliding-window per-IP limiter (`OCULENS_RATE_LIMIT_PER_MIN`, default 60).
+Authentication behavior:
+- When ``OCULENS_API_KEY`` is configured, protected endpoints always require a
+  matching ``X-API-Key`` or ``Authorization: Bearer`` header.
+- When no key is configured and ``OCULENS_REQUIRE_API_KEY`` is enabled, protected
+  endpoints fail closed with HTTP 503 unless ``OCULENS_ALLOW_PUBLIC_DEMO=true``.
+- Development defaults may leave API-key enforcement disabled. Production defaults
+  enable it. Public demo mode is only for non-sensitive demonstration data.
+
+Rate limiting uses an in-memory per-process sliding window. It is a basic abuse
+control, not a replacement for gateway-level rate limiting in multi-worker setups.
 """
 
 from __future__ import annotations
@@ -84,9 +87,21 @@ class SecurityAndRateLimitMiddleware(BaseHTTPMiddleware):
 
 
 def require_api_key(request: Request) -> None:
-    """FastAPI dependency enforcing API-key or Bearer auth when `OCULENS_API_KEY` is configured."""
-    expected = (getattr(request.app.state.settings, "api_key", "") or "").strip()
+    """Enforce API-key auth when configured; fail closed in production by default.
+
+    A deliberately public demo must opt in with OCULENS_ALLOW_PUBLIC_DEMO=true.
+    That mode is intended only for non-sensitive demonstration data.
+    """
+    settings = request.app.state.settings
+    expected = (getattr(settings, "api_key", "") or "").strip()
+    require_configured_key = bool(getattr(settings, "require_api_key_enabled", False))
+    allow_public_demo = bool(getattr(settings, "allow_public_demo", False))
     if not expected:
+        if require_configured_key and not allow_public_demo:
+            raise HTTPException(
+                status_code=503,
+                detail="Protected API is not configured: set OCULENS_API_KEY or explicitly enable a non-sensitive public demo.",
+            )
         return
 
     provided = request.headers.get("x-api-key", "").strip()

@@ -28,6 +28,16 @@ def create_app(
     load_models_on_startup: bool = True,
 ) -> FastAPI:
     cfg = settings or load_settings()
+    if (
+        str(cfg.environment).strip().lower() == "production"
+        and str(cfg.database_url).strip().lower().startswith("sqlite:")
+        and not bool(getattr(cfg, "allow_ephemeral_database", False))
+    ):
+        raise RuntimeError(
+            "Production deployment requires durable PostgreSQL storage. "
+            "Set OCULENS_DATABASE_URL to PostgreSQL; only set OCULENS_ALLOW_EPHEMERAL_DB=true "
+            "for a deliberately ephemeral, non-sensitive demo."
+        )
     db_repo = repo or DatabaseRepository(cfg.database_url, retention_days=cfg.retention_days)
     mgr = model_manager or ModelManager(cfg)
     svc = InferenceService(cfg, db_repo, mgr)
@@ -65,7 +75,7 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
-        allow_credentials=True,
+        allow_credentials="*" not in cfg.cors_origins,
         allow_methods=["*"],
         allow_headers=["*"],
     )

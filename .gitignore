@@ -7,7 +7,7 @@ venv/
 .pytest_cache/
 
 # Private datasets, raw archives & large checkpoints (NEVER commit)
-data/
+/data/
 raw_data/
 shards/
 *.zip

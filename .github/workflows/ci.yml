@@ -24,7 +24,7 @@ jobs:
           python -m compileall -q backend src scripts
       - name: Run automated backend test suite
         run: |
-          pytest -v tests/test_phase2_ai_pipeline.py tests/test_phase3_validation_audit.py tests/test_phase4_backend_cases.py tests/test_phase6_7_e2e.py
+          pytest -v tests backend/tests
 
   frontend-build:
     runs-on: ubuntu-latest
