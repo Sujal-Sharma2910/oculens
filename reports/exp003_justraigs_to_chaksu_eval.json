@@ -1,0 +1,50 @@
+{
+  "experiment_id": "exp003_justraigs_to_chaksu_convnext_tiny_384",
+  "pretrained_from": "artifacts\\checkpoints\\exp002_convnext_tiny_384_v34_clean_best.pt",
+  "checkpoint_path": "artifacts\\checkpoints\\exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt",
+  "best_epoch": 2,
+  "internal_val_auroc": 0.94046,
+  "cal_temperature": 0.75625,
+  "cal_ece": 0.05792,
+  "cal_thr_youden": 0.56,
+  "cal_thr_95spec": 0.5819,
+  "duration_min": 4.01,
+  "official_test_n": 336,
+  "official_test_positives": 51,
+  "official_test_single_pass": {
+    "auroc": 0.94441,
+    "auprc": 0.80428,
+    "sens_at_95_spec": 0.7451,
+    "ece": 0.05644,
+    "brier": 0.0673,
+    "at_0.50": {
+      "sensitivity": 0.76471,
+      "specificity": 0.93684,
+      "f1": 0.72222
+    },
+    "at_cal_youden_thr": {
+      "threshold": 0.56,
+      "sensitivity": 0.7451,
+      "specificity": 0.94737,
+      "f1": 0.73077
+    }
+  },
+  "official_test_tta_4view": {
+    "auroc": 0.94097,
+    "auprc": 0.80104,
+    "sens_at_95_spec": 0.76471,
+    "ece": 0.05324,
+    "brier": 0.0652,
+    "at_0.50": {
+      "sensitivity": 0.78431,
+      "specificity": 0.93684,
+      "f1": 0.73394
+    },
+    "at_cal_youden_thr": {
+      "threshold": 0.56,
+      "sensitivity": 0.72549,
+      "specificity": 0.95439,
+      "f1": 0.73267
+    }
+  }
+}

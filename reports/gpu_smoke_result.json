@@ -1,0 +1,12 @@
+{
+  "status": "NOT_EXECUTED",
+  "reason": "Missing required packages: ['torch', 'timm']",
+  "installed_packages": {},
+  "missing_packages": [
+    "torch",
+    "torchvision",
+    "timm"
+  ],
+  "cuda_available": false,
+  "cuda_tested": false
+}

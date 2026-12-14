@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OcuLens: Debug Next 4-Epoch RTX 4050 Chunk (Auto-Resume)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/platforms/local_vscode/run_rtx4050_chunks.py",
+      "args": [
+        "--mode",
+        "single-chunk"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "OcuLens: Debug RTX 4050 U-Net GPU Smoke Test",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/platforms/hpc/gpu_smoke.py",
+      "args": [
+        "--output-json",
+        "reports/rtx4050_gpu_smoke.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "OcuLens: Debug Prepare Ch\u00e1k\u1e63u Manifest",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/prepare_chaksu_manifest.py",
+      "args": [
+        "--dataset-root",
+        "data/chaksu",
+        "--out-manifest-csv",
+        "artifacts/manifests/chaksu_train_val.csv"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}

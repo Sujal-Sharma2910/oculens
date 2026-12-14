@@ -1,0 +1,52 @@
+# EXP005-C: Retinal Foundation / Vision Transformer Backbone (RTX 4050 6 GB VRAM optimized)
+# Supports:
+#   - Zero-login timm foundation ViT: vit_base_patch14_dinov2.lvd142m (518 or 336/392 via dynamic img_size)
+#     or eva02_base_patch14_448.mim_in22k_ft_in22k_in1k
+#   - Or RETFound (set retfound_weights_path to local RETFound_cfp_weights.pth with vit_large_patch16_224)
+experiment_id: exp005c_foundation_vit_partial_ft
+hypothesis: >
+  Replacing ImageNet ConvNeXt-Tiny with a self-supervised Vision Transformer foundation
+  backbone (DINOv2 / RETFound) with partial fine-tuning (last 4 blocks + head) and
+  photometric DG augmentation improves cross-hospital representations and provides
+  architectural diversity for CNN+ViT ensembling (Experiment D).
+
+safeguards:
+  official_test_excluded: true
+  papila_untouched: true
+  preserve_existing_checkpoints: true
+  allow_vertical_flip: false
+
+model:
+  architecture: vit_base_patch14_dinov2.lvd142m
+  retfound_weights_path: ""  # Optional: path to local RETFound_cfp_weights.pth (switches to vit_large_patch16_224)
+  init_checkpoint: ""
+  fine_tune_mode: partial     # Test progression: frozen -> partial (last 4 blocks) -> full
+  unfreeze_last_n_blocks: 4
+  dropout: 0.3
+  image_size: 392             # Multiple of 14 (28x28 patches); fits cleanly in 6 GB VRAM with grad_checkpointing
+  grad_checkpointing: true
+
+data:
+  justraigs_manifest: data/splits/justraigs_splits_v3.4_seed42.csv
+  chaksu_dir: data/chaksu
+  smdg_scrubbed_csv: experiments/exp005/artifacts/smdg19_scrubbed_manifest.csv
+  justraigs_neg_replay: 4000
+  chaksu_repeat: 4
+  augmentation_mode: exp005_photometric_dg
+
+training:
+  seed: 42
+  epochs: 6
+  warmup_epochs: 1
+  batch_size: 2               # Conservative for 6 GB VRAM on ViT-Base/Large
+  grad_accum_steps: 16        # Effective batch size = 32
+  lr: 1.0e-4
+  backbone_lr_mult: 0.15
+  weight_decay: 0.03
+  loss: weighted_bce
+  pos_weight: 2.0
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  use_ema: true
+  ema_decay: 0.995
+  amp: true

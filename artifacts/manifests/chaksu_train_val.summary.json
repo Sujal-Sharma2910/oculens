@@ -1,0 +1,29 @@
+{
+  "dataset_id": "chaksu",
+  "ground_truth_fusion": "STAPLE",
+  "storage_mode": "archive",
+  "full_extraction_avoided": true,
+  "dataset_root": "data\\chaksu",
+  "train_val_manifest_csv": "artifacts\\manifests\\chaksu_train_val.csv",
+  "official_test_manifest_csv": "artifacts\\manifests\\chaksu_train_val_official_test.csv",
+  "official_test_excluded_from_train_val": true,
+  "patient_disjoint_guaranteed": false,
+  "patient_disjoint_note": "Image-level internal split performed from official Train only because verified patient IDs were unavailable; patient_disjoint_guaranteed=false. Official Test remains strictly untouched.",
+  "split_counts": {
+    "train": 807,
+    "val": 202,
+    "test": 336
+  },
+  "camera_counts_train_val": {
+    "Remidio": 810,
+    "Bosch": 104,
+    "Forus": 95
+  },
+  "camera_counts_test": {
+    "Remidio": 264,
+    "Bosch": 41,
+    "Forus": 31
+  },
+  "all_paths_verified": true,
+  "decoded_samples_checked": 10
+}

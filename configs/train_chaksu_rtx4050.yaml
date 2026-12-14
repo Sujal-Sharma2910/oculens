@@ -1,0 +1,32 @@
+# OcuLens AI v3.3.11 — Local VS Code + RTX 4050 (6 GB VRAM) Chunked Training Profile
+experiment_id: chaksu_od_oc_unet_rtx4050_v1
+task: segmentation
+dataset_id: chaksu
+registry_path: configs/datasets.yaml
+ground_truth_fusion: STAPLE
+official_test_excluded: true
+
+hardware_target:
+  gpu: NVIDIA GeForce RTX 4050 (6 GB VRAM)
+  use_amp: true
+  zero_extraction_zip_streaming: true
+
+model:
+  architecture: od_oc_unet
+  in_channels: 3
+  out_channels: 2  # Channel 0: Optic Disc (OD), Channel 1: Optic Cup (OC)
+
+training:
+  loss: soft_dice_bce
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine_annealing
+  image_size: 256
+  batch_size: 2           # Safe physical batch size for 6 GB VRAM with AMP FP16
+  grad_accum_steps: 4     # Effective batch size = 2 x 4 = 8
+  epochs: 24              # 6 clean chunks of 4 epochs each
+  epochs_per_chunk: 4     # Train in 4-epoch chunks with auto-resume
+  checkpoint_every: 4     # Save milestone checkpoint every 4 epochs (4, 8, 12, 16, 20, 24)
+  num_workers: 2          # Safe for Windows & WSL2 ZIP streaming
+  seed: 42

@@ -1,0 +1,21 @@
+# OcuLens AI v3.2 — JustRAIGS Verified CSV Column Mapping Configuration (Req 2)
+# IMPORTANT: Inspect the real downloaded JustRAIGS label CSV headers FIRST using
+# scripts/phase0_verify_datasets.py --inspect-csv before setting verified_from_actual_csv: true.
+# Set any absent column to null — NEVER invent missing identifiers.
+
+dataset: "justraigs"
+verified_from_actual_csv: false
+csv_filename_expected: "JustRAIGS_Train_labels.csv"
+
+columns:
+  image_id_col: "Eye ID"         # Verify against real CSV header
+  label_col: "Final Label"       # Verify against real CSV header
+  patient_col: null              # Populate ONLY if an explicit Patient ID column exists in CSV
+  eye_col: "Eye ID"              # Verify against real CSV header
+  fellow_eye_col: null           # Populate ONLY if a fellow-eye linkage column exists in CSV
+  site_col: null                 # Populate ONLY if a clinic/site column exists in CSV
+  camera_col: null               # Populate ONLY if a camera/device column exists in CSV
+
+label_mapping:
+  RG: 1
+  NRG: 0

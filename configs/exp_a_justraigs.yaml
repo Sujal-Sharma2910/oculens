@@ -1,0 +1,12 @@
+# Experiment A — Primary-Source Baseline (Complete JustRAIGS Training Corpus)
+experiment_id: "exp_a_justraigs_full_baseline"
+seed: 42
+training_datasets: ["justraigs"]
+external_evaluation_datasets:
+  - "brset"
+  - "refuge"
+  - "rim_one_dl"
+  - "g1020"
+  - "papila"
+  - "chaksu"
+notes: "Complete JustRAIGS corpus (pending license confirmation). All 6 external cohorts remain strictly untouched."

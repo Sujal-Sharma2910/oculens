@@ -1,0 +1,42 @@
+name: OcuLens AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest httpx
+      - name: Compile backend & evaluation modules
+        run: |
+          python -m compileall -q backend src scripts
+      - name: Run automated backend test suite
+        run: |
+          pytest -v tests/test_phase2_ai_pipeline.py tests/test_phase3_validation_audit.py tests/test_phase4_backend_cases.py tests/test_phase6_7_e2e.py
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & build React/TypeScript bundle
+        run: |
+          npm ci
+          npm run build

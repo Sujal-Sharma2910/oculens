@@ -1,0 +1,18 @@
+# OcuLens AI Backend — FastAPI, PostgreSQL & PyTorch Inference
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-multipart>=0.0.9
+sqlalchemy>=2.0.25
+psycopg2-binary>=2.9.9
+httpx>=0.26.0
+PyYAML>=6.0
+numpy>=1.24.0
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+pytest>=8.0.0
+
+# PyTorch + timm (install CUDA wheel on RTX 4050 host or CPU wheel in lightweight Docker)
+torch>=2.1.0
+torchvision>=0.16.0
+timm>=0.9.16

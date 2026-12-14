@@ -1,0 +1,20 @@
+# Experiment C — Dedicated Retinal Image Quality Intelligence (RIQA)
+# Separates BRSET 4-axis multi-label quality from EyeQ 3-class quality (no unsupported label collapsing).
+experiment_id: "exp_c_riqa_separate_tasks"
+seed: 42
+task: "image_quality_assessment"
+sub_experiments:
+  brset_4axis:
+    dataset: "brset"
+    model: "BRSETMultiAxisIQANet"
+    outputs: ["focus", "illumination", "image_field", "artifacts"]
+    loss: "bce_with_logits"
+  eyeq_3class:
+    dataset: "eyeq"
+    model: "EyeQThreeClassIQANet"
+    classes: ["Good", "Usable", "Reject"]
+    loss: "cross_entropy"
+    deduplication_required_against: "justraigs_val_and_calibration"
+training_datasets: ["brset", "eyeq"]
+external_evaluation_datasets: []
+strict_rule: "NEVER mix diagnostic glaucoma labels into RIQA; require PhysioNet DUA for BRSET and EyePACS SHA-256/dHash deduplication for EyeQ."

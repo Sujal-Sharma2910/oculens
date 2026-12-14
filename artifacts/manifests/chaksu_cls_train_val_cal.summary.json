@@ -1,0 +1,21 @@
+{
+  "dataset_id": "chaksu",
+  "task": "glaucoma_screening",
+  "storage_mode": "archive",
+  "full_extraction_avoided": true,
+  "train_val_cal_manifest_csv": "artifacts\\manifests\\chaksu_cls_train_val_cal.csv",
+  "official_test_manifest_csv": "artifacts\\manifests\\chaksu_cls_train_val_cal_official_test.csv",
+  "official_test_excluded_from_train_val_cal": true,
+  "split_counts": {
+    "train": 705,
+    "val": 152,
+    "calibration": 152,
+    "test": 336
+  },
+  "class_balance": {
+    "train_pos": 95,
+    "val_pos": 21,
+    "cal_pos": 21,
+    "test_pos": 51
+  }
+}

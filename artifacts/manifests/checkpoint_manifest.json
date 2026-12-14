@@ -1,0 +1,496 @@
+{
+  "generated_at": "2026-12-14T08:16:53.072919+00:00",
+  "total_checkpoints": 70,
+  "checkpoints": [
+    {
+      "filename": "exp001_resnet50_384_weighted_bce_best.pt",
+      "relative_path": "artifacts\\checkpoints\\exp001_resnet50_384_weighted_bce_best.pt",
+      "size_bytes": 334106515,
+      "size_mb": 318.63,
+      "sha256": "d47f9e5ce51185f79715f10950b29b6f45226e92225759f52e5b4dcbf2fec4e4"
+    },
+    {
+      "filename": "exp001_resnet50_384_weighted_bce_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\exp001_resnet50_384_weighted_bce_latest.pt",
+      "size_bytes": 334107983,
+      "size_mb": 318.63,
+      "sha256": "d0bddd569e6d1d81f28ab6b7b008aca698cdfd22f7c90260285d8daa5131d356"
+    },
+    {
+      "filename": "exp002_convnext_tiny_384_v34_clean_best.pt",
+      "relative_path": "artifacts\\checkpoints\\exp002_convnext_tiny_384_v34_clean_best.pt",
+      "size_bytes": 334107855,
+      "size_mb": 318.63,
+      "sha256": "4a5e4592118305c2f1d5aa9a9ee6f83bbeeeb600745f0b2e18d6f5854c14824b"
+    },
+    {
+      "filename": "exp002_convnext_tiny_384_v34_clean_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\exp002_convnext_tiny_384_v34_clean_latest.pt",
+      "size_bytes": 334108747,
+      "size_mb": 318.63,
+      "sha256": "4233a5491db0fb3ccf9d3b9600ca70c410dd5d636a411ff0cef3bbc94b42bb4c"
+    },
+    {
+      "filename": "exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt",
+      "relative_path": "artifacts\\checkpoints\\exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt",
+      "size_bytes": 111349995,
+      "size_mb": 106.19,
+      "sha256": "30469432f9e84b26ff88656d096b8f97378356f241faf2a93ec440b7888879ce"
+    },
+    {
+      "filename": "exp004_joint_multicenter_dg_convnext_tiny_384_best.pt",
+      "relative_path": "artifacts\\checkpoints\\exp004_joint_multicenter_dg_convnext_tiny_384_best.pt",
+      "size_bytes": 111350247,
+      "size_mb": 106.19,
+      "sha256": "a8e943ce2ce50a3bee6a8d448631732b0f6f5e972c0bd10be7b3e1b74a5236d8"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best.pt",
+      "size_bytes": 334095115,
+      "size_mb": 318.62,
+      "sha256": "e95fb075d86908dac9fc547ea359fc55c601e51696d6e10e78dc741aecce5c7b"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best_epoch_0004.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best_epoch_0004.pt",
+      "size_bytes": 334092619,
+      "size_mb": 318.62,
+      "sha256": "051f30d6c32eec5da913ef79738e06ed32a726efa260d86b3718e6206e5df6b4"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best_epoch_0008.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best_epoch_0008.pt",
+      "size_bytes": 334092747,
+      "size_mb": 318.62,
+      "sha256": "a96d8e192e10f64dde1b5c676169d984f7bf103f1d7d6934f2d1305ea0c5ea35"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best_epoch_0012.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best_epoch_0012.pt",
+      "size_bytes": 334092939,
+      "size_mb": 318.62,
+      "sha256": "4e6d9070aaaa0d1945097546a94b5931f573453debf02d121b2f0eea08d3c9b1"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best_epoch_0016.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best_epoch_0016.pt",
+      "size_bytes": 334093131,
+      "size_mb": 318.62,
+      "sha256": "1527c4cdb3d44c23cc41d4942934cfae9debd36dbd028cf8361049cdcffff093"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_best_epoch_0020.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_best_epoch_0020.pt",
+      "size_bytes": 334093323,
+      "size_mb": 318.62,
+      "sha256": "5b910772f69a571df2eefcf2e6670a8673b46236b561db44fdbf0ba35a568c7b"
+    },
+    {
+      "filename": "glaucoma_convnext_tiny_chaksu_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_convnext_tiny_chaksu_latest.pt",
+      "size_bytes": 334093323,
+      "size_mb": 318.62,
+      "sha256": "5b910772f69a571df2eefcf2e6670a8673b46236b561db44fdbf0ba35a568c7b"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best.pt",
+      "size_bytes": 282599797,
+      "size_mb": 269.51,
+      "sha256": "857ff9b272b68b9e2988c3296770c8caf31884f6e76e6d1f8801dac0f2f55b3f"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best_epoch_0004.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best_epoch_0004.pt",
+      "size_bytes": 282597365,
+      "size_mb": 269.51,
+      "sha256": "bc476da712875cfab595e2388df40ffc65446adc4ee95b0ba0555df8dbf15daf"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best_epoch_0008.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best_epoch_0008.pt",
+      "size_bytes": 282597557,
+      "size_mb": 269.51,
+      "sha256": "604d98cc84acce41f1130398e5e6e974548bd603ff4b7301bdcdf0bad6a10f96"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best_epoch_0012.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best_epoch_0012.pt",
+      "size_bytes": 282597685,
+      "size_mb": 269.51,
+      "sha256": "58cbea160efa9086c73cfe93aa628751357af5af004de96c1107e8295f0867d3"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best_epoch_0016.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best_epoch_0016.pt",
+      "size_bytes": 282597877,
+      "size_mb": 269.51,
+      "sha256": "86a70a1386989ab3e327f9e61db09e5820a684088530b438d73feb364048656d"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_best_epoch_0020.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_best_epoch_0020.pt",
+      "size_bytes": 282598069,
+      "size_mb": 269.51,
+      "sha256": "ed8c17edc834f2c3245f488c4be8548e12125c7918c3b3e9237f06baca14e3ac"
+    },
+    {
+      "filename": "glaucoma_resnet50_chaksu_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_resnet50_chaksu_latest.pt",
+      "size_bytes": 282598069,
+      "size_mb": 269.51,
+      "sha256": "ed8c17edc834f2c3245f488c4be8548e12125c7918c3b3e9237f06baca14e3ac"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best.pt",
+      "size_bytes": 243455227,
+      "size_mb": 232.18,
+      "sha256": "b2f43333694ade58692a0f87a7652d65cff3dd9c36a44271da91e8d420995d4c"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0004.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0004.pt",
+      "size_bytes": 243449531,
+      "size_mb": 232.17,
+      "sha256": "5c192421dae0e4e462c9382e860657d4b1f944318e352f4770b4c61b6321d67d"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0008.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0008.pt",
+      "size_bytes": 243449659,
+      "size_mb": 232.17,
+      "sha256": "e9e756735d2db9e88953669a359e336807f2ed85bc22c6746ac3dfceaad296ad"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0012.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0012.pt",
+      "size_bytes": 243449851,
+      "size_mb": 232.17,
+      "sha256": "a292db26ee1326cf4f62843abfd7a18adf5b7572b9388d6113697aeb01d09966"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0016.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0016.pt",
+      "size_bytes": 243450043,
+      "size_mb": 232.17,
+      "sha256": "f82ffcc51e0e949192d181c170d3ab8ba7f2b65359ee214e702880229488ff85"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0020.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_best_epoch_0020.pt",
+      "size_bytes": 243450235,
+      "size_mb": 232.17,
+      "sha256": "f14567190d00f6a4af1426115b6cd5de73167e8519fec611025980d527cb9aa7"
+    },
+    {
+      "filename": "glaucoma_tf_efficientnetv2_s_chaksu_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\glaucoma_tf_efficientnetv2_s_chaksu_latest.pt",
+      "size_bytes": 243450235,
+      "size_mb": 232.17,
+      "sha256": "f14567190d00f6a4af1426115b6cd5de73167e8519fec611025980d527cb9aa7"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best.pt",
+      "size_bytes": 23226711,
+      "size_mb": 22.15,
+      "sha256": "b2197d4093443336a5f7d883a2d26ad81d2620fa34b2e70b6f52aa7b2da7fa22"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0004.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0004.pt",
+      "size_bytes": 23223831,
+      "size_mb": 22.15,
+      "sha256": "0be05a9ca0ec6d1716c67f087224e85298ed0ed838213f8e6692b29b24738839"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0008.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0008.pt",
+      "size_bytes": 23224279,
+      "size_mb": 22.15,
+      "sha256": "db5c5126992fc96a53880cd8672438060e384b100955b73e0136b22fdb559b68"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0012.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0012.pt",
+      "size_bytes": 23224727,
+      "size_mb": 22.15,
+      "sha256": "4c27b1ad339ef6e74723fcb1448db5d5c1fad889db7fc96a1e065816fbb948b9"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0016.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0016.pt",
+      "size_bytes": 23225111,
+      "size_mb": 22.15,
+      "sha256": "38804ed3225f0996057f38b900633a7df1229d9cb9f885a8a238d30c14eaafe3"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0020.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0020.pt",
+      "size_bytes": 23225559,
+      "size_mb": 22.15,
+      "sha256": "fc1a5ce1d602a17c073a55833a2ef755e639c2425067f2cdaf4269dab5056dd0"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0024.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0024.pt",
+      "size_bytes": 23226007,
+      "size_mb": 22.15,
+      "sha256": "800d7ea9be9cc850c19e02a0322cc700cd432f7d53bf0ccef195876703bf9daa"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0028.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0028.pt",
+      "size_bytes": 23226455,
+      "size_mb": 22.15,
+      "sha256": "3bdcd4f0639abc44a7c19066751fdbd0a494c50c81833a5f7c720ad2d4167bac"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_best_epoch_0032.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best_epoch_0032.pt",
+      "size_bytes": 23226903,
+      "size_mb": 22.15,
+      "sha256": "85029e6a3fab1e4d5aeb49f248bcf586bdbde6ef61a636efed68bc66e13e2d7d"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_384_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_latest.pt",
+      "size_bytes": 23226903,
+      "size_mb": 22.15,
+      "sha256": "85029e6a3fab1e4d5aeb49f248bcf586bdbde6ef61a636efed68bc66e13e2d7d"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best.pt",
+      "size_bytes": 23227735,
+      "size_mb": 22.15,
+      "sha256": "3ef7fb60a098aaca398bab320dccdf68775b8a2c30afc51c4fd979cd198b57c4"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0004.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0004.pt",
+      "size_bytes": 23224087,
+      "size_mb": 22.15,
+      "sha256": "b2c7a7cb64a0baff625b0caedb7a07009229541e89538ed6ccebfa4d29864f15"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0008.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0008.pt",
+      "size_bytes": 23225367,
+      "size_mb": 22.15,
+      "sha256": "284e29703f5f1867fce215042849f79135b0651a8e7c74fca4e67e117efa347e"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0012.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0012.pt",
+      "size_bytes": 23226007,
+      "size_mb": 22.15,
+      "sha256": "f318912a9b1370523df3114d7c2d816f8ade6166e905dfccad7b987bdd9f3f38"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0016.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0016.pt",
+      "size_bytes": 23226647,
+      "size_mb": 22.15,
+      "sha256": "d04a85d01992dd06e2f1d6a890ddb5cbbb9a7ef836b8316e6c07177ffdd5016f"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0020.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0020.pt",
+      "size_bytes": 23227351,
+      "size_mb": 22.15,
+      "sha256": "ae3da2d50bbfcbf51130a5c5b61d9bfc00e626f54fb91fad1ae598d51491d67f"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_best_epoch_0024.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_best_epoch_0024.pt",
+      "size_bytes": 23227991,
+      "size_mb": 22.15,
+      "sha256": "884872065074cd6a5df231b2fe29d9db1abd27fd2ebcaa752eb4737f2a4fc01a"
+    },
+    {
+      "filename": "od_oc_unet_chaksu_latest.pt",
+      "relative_path": "artifacts\\checkpoints\\od_oc_unet_chaksu_latest.pt",
+      "size_bytes": 23228055,
+      "size_mb": 22.15,
+      "sha256": "6187960e5516947d234e0ce91d755935afcc72fccd191cda589dd3e5fb70b35c"
+    },
+    {
+      "filename": "stage0_fundus_gatekeeper_best.pt",
+      "relative_path": "artifacts\\checkpoints\\stage0_fundus_gatekeeper_best.pt",
+      "size_bytes": 17008931,
+      "size_mb": 16.22,
+      "sha256": "34c9294bac9f39dbd7f0214261eee7214ccb9f5fa3aabc7195d35764ff1c3b8b"
+    },
+    {
+      "filename": "exp005a_convnext_source_balanced_ema_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005a_convnext_source_balanced_ema\\exp005a_convnext_source_balanced_ema_best.pt",
+      "size_bytes": 111366155,
+      "size_mb": 106.21,
+      "sha256": "ce579a7d815e37a43daa78ef9243d4aefe54888fc1a811d06a0bcf5ce894be2e"
+    },
+    {
+      "filename": "exp005a_convnext_source_balanced_ema_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005a_convnext_source_balanced_ema\\exp005a_convnext_source_balanced_ema_last.pt",
+      "size_bytes": 445469643,
+      "size_mb": 424.83,
+      "sha256": "60c71741bae156c08d71c3b594e57b28e63f5b65f3f77d821df16e692e77999c"
+    },
+    {
+      "filename": "exp005a_convnext_source_balanced_ema_pilot_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005a_convnext_source_balanced_ema_pilot\\exp005a_convnext_source_balanced_ema_pilot_best.pt",
+      "size_bytes": 111367219,
+      "size_mb": 106.21,
+      "sha256": "c0ecb27a9f38ca7528844fb15cdba9879245f8aa27b8e241436505808e067b91"
+    },
+    {
+      "filename": "exp005a_convnext_source_balanced_ema_pilot_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005a_convnext_source_balanced_ema_pilot\\exp005a_convnext_source_balanced_ema_pilot_last.pt",
+      "size_bytes": 445474691,
+      "size_mb": 424.84,
+      "sha256": "197c651128a86bf67cdaea343a8697eb79f9e1ba78a82109ee79907b867aec74"
+    },
+    {
+      "filename": "exp005b_convnext_photometric_dg_ema_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005b_convnext_photometric_dg_ema\\exp005b_convnext_photometric_dg_ema_best.pt",
+      "size_bytes": 111365967,
+      "size_mb": 106.21,
+      "sha256": "6b2390ed5f4a05058bb9f7a2bb347dcaed2f7919d70dd08605e5c589d6a88fc4"
+    },
+    {
+      "filename": "exp005b_convnext_photometric_dg_ema_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005b_convnext_photometric_dg_ema\\exp005b_convnext_photometric_dg_ema_last.pt",
+      "size_bytes": 445468727,
+      "size_mb": 424.83,
+      "sha256": "29b5e96470bd9c1701014902b9f82a37dce445af4e80abc4d8c6918259f56cc2"
+    },
+    {
+      "filename": "exp005b_convnext_photometric_dg_ema_pilot_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005b_convnext_photometric_dg_ema_pilot\\exp005b_convnext_photometric_dg_ema_pilot_best.pt",
+      "size_bytes": 111367031,
+      "size_mb": 106.21,
+      "sha256": "b9ea3fceff925da655e79d7cc8efa15cf30fe350f0ea2251da130914e7b25413"
+    },
+    {
+      "filename": "exp005b_convnext_photometric_dg_ema_pilot_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005b_convnext_photometric_dg_ema_pilot\\exp005b_convnext_photometric_dg_ema_pilot_last.pt",
+      "size_bytes": 445473775,
+      "size_mb": 424.84,
+      "sha256": "b09b8e353ce06d457379bd04aee4e10179ab0b3592795c1ae91e701d8e7fe027"
+    },
+    {
+      "filename": "exp005c_foundation_vit_partial_ft_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005c_foundation_vit_partial_ft\\exp005c_foundation_vit_partial_ft_best.pt",
+      "size_bytes": 344603049,
+      "size_mb": 328.64,
+      "sha256": "c67d89ac827be2f2df344462cdcd42a6a2b598d134ba8fecd4a925cd8b19affb"
+    },
+    {
+      "filename": "exp005c_foundation_vit_partial_ft_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005c_foundation_vit_partial_ft\\exp005c_foundation_vit_partial_ft_last.pt",
+      "size_bytes": 916140413,
+      "size_mb": 873.7,
+      "sha256": "4ab4f64b628d5617a362e9a6ffbe45137e9cdb09d30f5d87a2950526df924888"
+    },
+    {
+      "filename": "exp005c_foundation_vit_partial_ft_pilot_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005c_foundation_vit_partial_ft_pilot\\exp005c_foundation_vit_partial_ft_pilot_best.pt",
+      "size_bytes": 344604013,
+      "size_mb": 328.64,
+      "sha256": "fb1fed69ab3e94619bcaef84b25df096ea60ba0b19bb2c858b2b41eace4f34f3"
+    },
+    {
+      "filename": "exp005c_foundation_vit_partial_ft_pilot_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005c_foundation_vit_partial_ft_pilot\\exp005c_foundation_vit_partial_ft_pilot_last.pt",
+      "size_bytes": 916143001,
+      "size_mb": 873.7,
+      "sha256": "f98df93961a36e7c154bbd20893f56bb8530c36398f688f25dc212225b708784"
+    },
+    {
+      "filename": "exp005d_convnext_multicenter_smdg_dg_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005d_convnext_multicenter_smdg_dg\\exp005d_convnext_multicenter_smdg_dg_best.pt",
+      "size_bytes": 111366283,
+      "size_mb": 106.21,
+      "sha256": "5d5a3b04efdca2cfcf445f08e876a7187a7d343f393fab68e0be5e295da47cde"
+    },
+    {
+      "filename": "exp005d_convnext_multicenter_smdg_dg_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005d_convnext_multicenter_smdg_dg\\exp005d_convnext_multicenter_smdg_dg_last.pt",
+      "size_bytes": 445469835,
+      "size_mb": 424.83,
+      "sha256": "d46111de7fbcb5130951635a9a71ebf582af64583d707bd7f42db860490843ea"
+    },
+    {
+      "filename": "exp005d_convnext_multicenter_smdg_dg_pilot_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005d_convnext_multicenter_smdg_dg_pilot\\exp005d_convnext_multicenter_smdg_dg_pilot_best.pt",
+      "size_bytes": 111367475,
+      "size_mb": 106.21,
+      "sha256": "2b1e486ff9d147f4a7241d812ba431972e9be18417f9e229579640a9d3b5ad70"
+    },
+    {
+      "filename": "exp005d_convnext_multicenter_smdg_dg_pilot_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005d_convnext_multicenter_smdg_dg_pilot\\exp005d_convnext_multicenter_smdg_dg_pilot_last.pt",
+      "size_bytes": 445474819,
+      "size_mb": 424.84,
+      "sha256": "8276fcd5bc9e788945c226c2dca8bada3da768218363864c186f3ba66f47c97c"
+    },
+    {
+      "filename": "exp005e_dinov2_multicenter_smdg_dg_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005e_dinov2_multicenter_smdg_dg\\exp005e_dinov2_multicenter_smdg_dg_best.pt",
+      "size_bytes": 344603295,
+      "size_mb": 328.64,
+      "sha256": "f51c2e8b039a214a73fbc6338ea4edf45de71b2b25a0c7a5b03e8a6747407c46"
+    },
+    {
+      "filename": "exp005e_dinov2_multicenter_smdg_dg_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005e_dinov2_multicenter_smdg_dg\\exp005e_dinov2_multicenter_smdg_dg_last.pt",
+      "size_bytes": 916141079,
+      "size_mb": 873.7,
+      "sha256": "4150799079e6951f8aeea4edb8038b086a99ad2551b190ec32e0883b16721c00"
+    },
+    {
+      "filename": "exp005e_dinov2_multicenter_smdg_dg_pilot_best.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005e_dinov2_multicenter_smdg_dg_pilot\\exp005e_dinov2_multicenter_smdg_dg_pilot_best.pt",
+      "size_bytes": 344604451,
+      "size_mb": 328.64,
+      "sha256": "999e213235dcbef6f485119f776158c7930645340cc76e7b7a690f5ec50fc0a3"
+    },
+    {
+      "filename": "exp005e_dinov2_multicenter_smdg_dg_pilot_last.pt",
+      "relative_path": "experiments\\exp005\\artifacts\\exp005e_dinov2_multicenter_smdg_dg_pilot\\exp005e_dinov2_multicenter_smdg_dg_pilot_last.pt",
+      "size_bytes": 916143603,
+      "size_mb": 873.7,
+      "sha256": "cf5de1dbe1d8e26a391b5156f18b5fd280f49961ea4c0e98448b48ad8c0425f1"
+    },
+    {
+      "filename": "exp006_dr_convnext_tiny_384_best.pt",
+      "relative_path": "experiments\\exp006\\artifacts\\exp006_dr_convnext_tiny_384_best.pt",
+      "size_bytes": 111379293,
+      "size_mb": 106.22,
+      "sha256": "a599d8f238255bd9afe63d5b8f8e6690adce97cd64f3c2c2af86081d883df69a"
+    },
+    {
+      "filename": "exp006_dr_convnext_tiny_384_last.pt",
+      "relative_path": "experiments\\exp006\\artifacts\\exp006_dr_convnext_tiny_384_last.pt",
+      "size_bytes": 445525949,
+      "size_mb": 424.89,
+      "sha256": "9fce0cada66b8b1f38c726f439fcb09702860ec154ed538238d73fc2a4bf95ac"
+    },
+    {
+      "filename": "exp006b_dr_multicenter_convnext_tiny_512_best.pt",
+      "relative_path": "experiments\\exp006\\artifacts\\exp006b_dr_multicenter_convnext_tiny_512_best.pt",
+      "size_bytes": 111381891,
+      "size_mb": 106.22,
+      "sha256": "c124653b90b50b9240ca79911dad0eca3b782c85dc774c6ab8106d71dd41b2fc"
+    },
+    {
+      "filename": "exp006b_dr_multicenter_convnext_tiny_512_last.pt",
+      "relative_path": "experiments\\exp006\\artifacts\\exp006b_dr_multicenter_convnext_tiny_512_last.pt",
+      "size_bytes": 445537283,
+      "size_mb": 424.9,
+      "sha256": "b34a5809e595860cc12050f48adec99740e4cc9eab52aea8aae43a7dbba38152"
+    }
+  ]
+}

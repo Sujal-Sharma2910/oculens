@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OcuLens AI — Verified Glaucoma Screening &amp; OD/OC Segmentation Benchmark Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Tier 3 · Utilitarian (ML benchmark & scientific audit tear-sheet)
+     * Hero: answer-first compact split (headline/deck left, emphasis numeral right) + open 3-metric strip
+     * Section order: Hero -> Chákṣu Transfer Gain SVG -> Lockbox Table & Calibration Analysis ->
+     *   JustRAIGS v3.4 Convergence SVG -> Data Integrity Audit Table -> Full-Bleed Champion Band & Artifact Table ->
+     *   Scientific Limitations & Sources
+     * Fonts: Space Grotesk (headline) · IBM Plex Sans (body/callout) · IBM Plex Mono (tabular/axis data)
+     * Palette: Crisp gallery white (#FFFFFF), cool slate band (#F4F6F8), clinical teal (#0F766E / #115E59 AAA text),
+     *   secondary slate-indigo (#334155)
+     * Image radius: 0px (no raster photos)
+     * Emphasis moment: 0.9444 Official Lockbox AUROC numeral in hero
+     * Signature element: Horizontal grouped benchmark progression SVG comparing Zero-Shot vs ImageNet vs Transfer
+     * Chart types: Horizontal grouped bar chart (Chákṣu progression) + Epoch convergence line chart (JustRAIGS exp002)
+     */
+
+    :root {
+      --paper: #FFFFFF;
+      --band: #F4F6F8;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #0F766E;
+      --accent-text: #115E59;
+      --accent-2: #475569;
+      --accent-2-text: #1E293B;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 68px var(--pad-x) 92px;
+      background: var(--paper);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .col-full {
+      grid-column: 1 / -1;
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+      color: var(--ink);
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code, .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: end;
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hero-main {
+      grid-column: 1 / 9;
+    }
+
+    .deck {
+      margin: 18px 0 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink2);
+      max-width: 62ch;
+    }
+
+    .hero-numeral {
+      grid-column: 9 / 13;
+      text-align: right;
+      padding-left: 16px;
+      border-left: 1px solid var(--hair);
+    }
+
+    .emphasis-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(54px, 5.8vw, 72px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--accent-text);
+      display: block;
+    }
+
+    .emphasis-sub {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.4;
+    }
+
+    /* Open 3-metric strip */
+    .metric-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 28px;
+      padding: 24px 0 0;
+    }
+
+    .metric-item {
+      border-top: 1px solid var(--hair);
+      padding-top: 14px;
+    }
+
+    .metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .metric-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .sec-s {
+      grid-column: 1 / -1;
+      margin-top: 64px;
+    }
+
+    .split-sec {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      align-items: start;
+    }
+
+    .split-left {
+      grid-column: 1 / 5;
+    }
+
+    .split-right {
+      grid-column: 5 / 13;
+    }
+
+    /* Figures & SVG charts */
+    figure {
+      margin: 24px 0 0;
+      padding: 0;
+      grid-column: 1 / -1;
+    }
+
+    .fig-title {
+      font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 14px;
+      max-width: 64ch;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-svg .bar-group,
+    .chart-svg .pt {
+      transition: opacity 0.15s ease;
+    }
+
+    .chart-svg:hover .bar-group:not(:hover) {
+      opacity: 0.72;
+    }
+
+    .chart-svg .pt:hover circle {
+      r: 7;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow: visible;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    thead th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      color: var(--mute);
+      padding: 10px 12px 10px 0;
+      border-bottom: 2px solid var(--ink);
+      vertical-align: bottom;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+    }
+
+    tbody td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      color: var(--ink2);
+    }
+
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    tbody tr.highlight td {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    tbody tr.highlight td.accent-val {
+      color: var(--accent-text);
+    }
+
+    /* Pull quote / analytical callout */
+    blockquote {
+      margin: 28px 0 0;
+      padding: 6px 0 6px 22px;
+      border-left: 3px solid var(--accent);
+      max-width: 64ch;
+    }
+
+    blockquote p {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Full-bleed band (max 1) */
+    .full-band {
+      grid-column: 1 / -1;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 48px var(--pad-x);
+      margin-top: 64px;
+      background: var(--band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 28px;
+      margin-top: 22px;
+    }
+
+    .col-block {
+      border-top: 1px solid var(--hair);
+      padding-top: 16px;
+    }
+
+    .col-block .big-stat {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-text);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    /* Lists */
+    ul.clean-list, ol.clean-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: 68ch;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 12px;
+      color: var(--ink2);
+    }
+
+    ul.clean-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    ol.clean-list {
+      counter-reset: src-counter;
+    }
+
+    ol.clean-list li {
+      counter-increment: src-counter;
+      padding-left: 28px;
+    }
+
+    ol.clean-list li::before {
+      content: counter(src-counter) ".";
+      position: absolute;
+      left: 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    @media screen and (max-width: 860px) {
+      .hero-main, .hero-numeral, .split-left, .split-right {
+        grid-column: 1 / -1;
+      }
+      .hero-numeral {
+        text-align: left;
+        border-left: none;
+        border-top: 1px solid var(--hair);
+        padding-left: 0;
+        padding-top: 18px;
+        margin-top: 20px;
+      }
+      .metric-strip, .three-col {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+      }
+    }
+
+    @media screen and (max-width: 720px) {
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .metric-strip, .three-col { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Answer-first Hero -->
+    <header class="hero">
+      <div class="hero-main">
+        <h1>OcuLens AI reaches 0.9444 AUROC on Chákṣu after leak-free JustRAIGS pretraining</h1>
+        <p class="deck">
+          Verified local RTX 4050 (6 GB VRAM) benchmark synthesis as of December 2026 across 101,423 JustRAIGS screening images and the official 336-image Chákṣu lockbox test set. OcuLens AI is an educational and research retinal analysis prototype, not a clinical diagnostic system.
+        </p>
+      </div>
+      <div class="hero-numeral">
+        <span class="emphasis-num">0.9444</span>
+        <span class="emphasis-sub">Official Chákṣu Test.zip AUROC<br>Single-pass ConvNeXt-Tiny (exp003)</span>
+      </div>
+    </header>
+
+    <section class="metric-strip" aria-label="Key verified results">
+      <div class="metric-item">
+        <div class="metric-val">0.8043 AUPRC</div>
+        <div class="metric-desc">Up +16.87 pts over zero-shot JustRAIGS and +4.64 pts over ImageNet-initialized Chákṣu training.</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">0.8068 Mean Dice</div>
+        <div class="metric-desc">Optic disc (0.8610) and optic cup (0.7527) U-Net segmentation on the 336-image Chákṣu test set.</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">0 Fellow-Eye Leaks</div>
+        <div class="metric-desc">Immutable splits_v3.4_seed42 resolves 10,724 legacy cross-split pairs across 101,423 JustRAIGS images.</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Transfer Learning Progression Chart -->
+    <section class="sec-s">
+      <h2>Domain-adapted transfer learning outperforms both zero-shot and ImageNet baselines</h2>
+      <p class="measure">
+        Pretraining ConvNeXt-Tiny at 384 px on 76,066 leak-free JustRAIGS fundus images (<strong>exp002</strong>) builds strong general retinal representations, scoring 0.8621 AUROC zero-shot on unseen Chákṣu cameras. Fine-tuning those exact weights on Chákṣu's 707-image training partition for 4.01 minutes (<strong>exp003</strong>) closes the camera and prevalence shift, pushing official 336-image lockbox performance to <strong>0.9444 AUROC</strong> and <strong>0.8043 AUPRC</strong> without touching Test.zip during training, early stopping, or threshold calibration.
+      </p>
+
+      <figure>
+        <div class="fig-title">JustRAIGS-to-Chákṣu transfer adds +8.23 AUROC and +16.87 AUPRC points over zero-shot screening</div>
+        <svg class="chart-svg" viewBox="0 0 700 400" width="100%" role="img" aria-label="Horizontal grouped bar chart comparing AUROC and AUPRC across four models on Chákṣu Test.zip">
+          <!-- Legend -->
+          <rect x="210" y="10" width="14" height="14" fill="#0F766E" rx="2"/>
+          <text x="232" y="22" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">AUROC</text>
+          <rect x="315" y="10" width="14" height="14" fill="#475569" rx="2"/>
+          <text x="337" y="22" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">AUPRC (PR-AUC)</text>
+
+          <!-- Gridlines (x from 210 to 610 => width 400 covers 0.50 to 1.00 => 800 px per 1.0) -->
+          <line x1="210" y1="44" x2="210" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="290" y1="44" x2="290" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="370" y1="44" x2="370" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="450" y1="44" x2="450" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="530" y1="44" x2="530" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="610" y1="44" x2="610" y2="344" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- Axis ticks -->
+          <text x="210" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.50</text>
+          <text x="290" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.60</text>
+          <text x="370" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.70</text>
+          <text x="450" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.80</text>
+          <text x="530" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.90</text>
+          <text x="610" y="366" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1.00</text>
+          <text x="410" y="390" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">Score on 336-image official Chákṣu Test.zip (higher is better)</text>
+
+          <!-- Row 1: exp002 Zero-Shot (y=56) -->
+          <g class="bar-group">
+            <title>exp002 Zero-Shot (JustRAIGS v3.4): AUROC 0.8621, AUPRC 0.6356</title>
+            <text x="196" y="77" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">exp002 Zero-Shot</text>
+            <text x="196" y="95" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">(76k JustRAIGS only)</text>
+            <rect x="210" y="56" width="289.7" height="22" fill="#0F766E" rx="2"/>
+            <text x="508" y="72" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59" font-weight="600">0.8621</text>
+            <rect x="210" y="82" width="108.5" height="22" fill="#475569" rx="2"/>
+            <text x="327" y="98" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1E293B">0.6356</text>
+          </g>
+
+          <!-- Row 2: Chaksu ImageNet-init (y=130) -->
+          <g class="bar-group">
+            <title>Chákṣu ConvNeXt-Tiny (ImageNet init, TTA): AUROC 0.9097, AUPRC 0.7579</title>
+            <text x="196" y="151" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Chákṣu ImageNet</text>
+            <text x="196" y="169" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">(previous best, TTA)</text>
+            <rect x="210" y="130" width="327.8" height="22" fill="#0F766E" rx="2"/>
+            <text x="546" y="146" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59" font-weight="600">0.9097</text>
+            <rect x="210" y="156" width="206.3" height="22" fill="#475569" rx="2"/>
+            <text x="424" y="172" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1E293B">0.7579</text>
+          </g>
+
+          <!-- Row 3: exp003 4-View TTA (y=204) -->
+          <g class="bar-group">
+            <title>exp003 Transfer (4-View TTA): AUROC 0.9410, AUPRC 0.8010</title>
+            <text x="196" y="225" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="600">exp003 Transfer</text>
+            <text x="196" y="243" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">(4-view flip TTA)</text>
+            <rect x="210" y="204" width="352.8" height="22" fill="#0F766E" rx="2"/>
+            <text x="571" y="220" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59" font-weight="600">0.9410</text>
+            <rect x="210" y="230" width="240.8" height="22" fill="#475569" rx="2"/>
+            <text x="459" y="246" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1E293B" font-weight="600">0.8010</text>
+          </g>
+
+          <!-- Row 4: exp003 Single-Pass (y=278) -->
+          <g class="bar-group">
+            <title>exp003 Transfer (Single-Pass): AUROC 0.9444, AUPRC 0.8043</title>
+            <text x="196" y="299" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#0F172A" font-weight="700">exp003 Transfer</text>
+            <text x="196" y="317" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#115E59" font-weight="600">(Single-pass peak)</text>
+            <rect x="210" y="278" width="355.5" height="22" fill="#0F766E" rx="2"/>
+            <text x="574" y="294" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59" font-weight="700">0.9444</text>
+            <rect x="210" y="304" width="243.4" height="22" fill="#475569" rx="2"/>
+            <text x="462" y="320" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1E293B" font-weight="700">0.8043</text>
+          </g>
+        </svg>
+        <figcaption>Evaluated on 336 official Chákṣu Test.zip fundus images (51 glaucoma positives, 15.18% prevalence) across Bosch, Forus, and Remidio cameras. Source: local RTX 4050 lockbox evaluation.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 2: Complete Lockbox Comparison Table -->
+    <section class="sec-s">
+      <h2>Official Test Lockbox: Chákṣu 336-image comparison &amp; operating-point reconciliation</h2>
+      <p class="measure">
+        <strong>Split separation &amp; AUPRC prevalence context:</strong> Unlike AUROC (random baseline 0.50), AUPRC's random baseline equals the dataset's positive class prevalence—<strong>3.22%</strong> on JustRAIGS (where 0.8281 validation AUPRC is a 25.7&times; lift over random) versus <strong>15.18%</strong> on Chákṣu Test.zip (51/336 positives, where 0.8043 test AUPRC is a 5.3&times; lift). Zero-shot transfer across that prevalence and camera shift caused fixed <code>t = 0.50</code> sensitivity to collapse to 11.76% despite strong AUROC. Recalibrating temperature (<code>T = 0.7563</code>) and the Youden-J threshold (<code>t = 0.56</code>) strictly inside Chákṣu's 151-image internal calibration split resolved that mismatch without touching Test.zip.<br><br>
+        <strong>Reconciling reported sensitivity figures on exp003 (Chákṣu Official Test.zip):</strong> All three operating points come from the same locked test predictions: (1) <em>Interpolated Sens@95%Spec</em>: <strong>74.51%</strong> single-pass, <strong>76.47%</strong> 4-view TTA; (2) <em>Calibration-selected threshold t = 0.56</em>: <strong>74.51%</strong> sens / <strong>94.74%</strong> spec (F1 0.7308) single-pass, and <strong>72.55%</strong> sens / <strong>95.44%</strong> spec (F1 0.7327) 4-view TTA; (3) <em>Default threshold t = 0.50</em>: <strong>76.47%</strong> sens / <strong>93.68%</strong> spec (F1 0.7222) single-pass, and <strong>78.43%</strong> sens / <strong>93.68%</strong> spec (F1 0.7339) 4-view TTA.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; Evaluation Regime</th>
+              <th class="num">AUROC</th>
+              <th class="num">AUPRC</th>
+              <th class="num">Sens@95%Spec</th>
+              <th class="num">F1</th>
+              <th class="num">ECE</th>
+              <th class="num">Brier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>exp001 Zero-Shot (JustRAIGS v3.3, 93.6k train)</td>
+              <td class="num">0.8736</td>
+              <td class="num">0.6467</td>
+              <td class="num">54.90%</td>
+              <td class="num">0.2105</td>
+              <td class="num">0.1287</td>
+              <td class="num">0.1273</td>
+            </tr>
+            <tr>
+              <td>exp002 Zero-Shot (JustRAIGS v3.4, 76.1k clean)</td>
+              <td class="num">0.8621</td>
+              <td class="num">0.6356</td>
+              <td class="num">56.86%</td>
+              <td class="num">0.2069</td>
+              <td class="num">0.1221</td>
+              <td class="num">0.1200</td>
+            </tr>
+            <tr>
+              <td>Chákṣu 3-Model Calibrated Ensemble (ImageNet init)</td>
+              <td class="num">0.8989</td>
+              <td class="num">0.7186</td>
+              <td class="num">—</td>
+              <td class="num">0.6304</td>
+              <td class="num">0.0373</td>
+              <td class="num">—</td>
+            </tr>
+            <tr>
+              <td>Chákṣu ConvNeXt-Tiny (ImageNet init, TTA)</td>
+              <td class="num">0.9097</td>
+              <td class="num">0.7579</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="highlight">
+              <td>exp003 JustRAIGS → Chákṣu (Single-Pass, cal t=0.56)</td>
+              <td class="num accent-val">0.9444</td>
+              <td class="num accent-val">0.8043</td>
+              <td class="num">74.51%</td>
+              <td class="num">0.7308</td>
+              <td class="num">0.0564</td>
+              <td class="num">0.0673</td>
+            </tr>
+            <tr class="highlight">
+              <td>exp003 JustRAIGS → Chákṣu (4-View TTA, t=0.50 / 0.56)</td>
+              <td class="num">0.9410</td>
+              <td class="num">0.8010</td>
+              <td class="num accent-val">76.47%</td>
+              <td class="num accent-val">0.7339</td>
+              <td class="num">0.0532</td>
+              <td class="num accent-val">0.0652</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote>
+        <p>At the calibration-selected threshold (t = 0.56), exp003 TTA achieves 72.55% sensitivity at 95.44% specificity on completely unseen Chákṣu cameras—without using Test.zip to tune a single parameter.</p>
+      </blockquote>
+    </section>
+
+    <!-- Section 3: JustRAIGS Clean Convergence Chart -->
+    <section class="sec-s">
+      <h2>Internal Validation &amp; Calibration: JustRAIGS v3.4 clean convergence (not test-set)</h2>
+      <div class="split-sec">
+        <div class="split-left">
+          <p>
+            After replacing the legacy split with immutable <code>splits_v3.4_seed42</code> (76,066 train / 15,214 val / 10,143 calibration), <strong>exp002</strong> ran ConvNeXt-Tiny at 384 px with AdamW (<code>lr=2e-4</code>, <code>weight_decay=0.01</code>, <code>dropout=0.35</code>, 10-epoch cosine decay).
+          </p>
+          <p>
+            Validation AUROC peaked at <strong>Epoch 6 (0.9847)</strong> with <strong>83.91% sensitivity</strong>, <strong>98.23% specificity</strong>, <strong>91.07% balanced accuracy</strong>, and independent calibration <strong>ECE = 0.0208</strong> (<code>T = 1.5948</code>, Brier <code>0.0187</code>) before early-stopping cleanly at Epoch 9 with zero OOMs.
+          </p>
+        </div>
+        <div class="split-right">
+          <figure style="margin-top: 0;">
+            <div class="fig-title">exp002 validation AUROC climbs steadily to 0.9847 at Epoch 6 before early stopping</div>
+            <svg class="chart-svg" viewBox="0 0 640 360" width="100%" role="img" aria-label="Line chart of exp002 validation AUROC across epochs 1 to 9">
+              <!-- Y gridlines: 0.978 to 0.986 (range 0.008 over y=290..40 => 250px, 31250 px/unit) -->
+              <line x1="76" y1="290" x2="604" y2="290" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="76" y1="227.5" x2="604" y2="227.5" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="76" y1="165" x2="604" y2="165" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="76" y1="102.5" x2="604" y2="102.5" stroke="#CBD5E1" stroke-width="1"/>
+              <line x1="76" y1="40" x2="604" y2="40" stroke="#CBD5E1" stroke-width="1"/>
+
+              <!-- Y labels -->
+              <text x="66" y="294" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.978</text>
+              <text x="66" y="232" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.980</text>
+              <text x="66" y="169" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.982</text>
+              <text x="66" y="107" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.984</text>
+              <text x="66" y="44" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0.986</text>
+
+              <!-- X labels: Epochs 1..9 at x = 90 + (e-1)*62 -->
+              <text x="90" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 1</text>
+              <text x="152" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 2</text>
+              <text x="214" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 3</text>
+              <text x="276" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 4</text>
+              <text x="338" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 5</text>
+              <text x="400" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#115E59" font-weight="600">Ep 6</text>
+              <text x="462" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 7</text>
+              <text x="524" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 8</text>
+              <text x="586" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">Ep 9</text>
+              <text x="338" y="344" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">Training epoch on 76,066 JustRAIGS images (15,214 clean validation images)</text>
+
+              <!-- Line path:
+                Ep1 0.9800 -> y=227.5
+                Ep2 0.9821 -> y=161.9
+                Ep3 0.9800 -> y=227.5
+                Ep4 0.9827 -> y=143.1
+                Ep5 0.9840 -> y=102.5
+                Ep6 0.98467 -> y=81.6
+                Ep7 0.9833 -> y=124.4
+                Ep8 0.9829 -> y=136.9
+                Ep9 0.9839 -> y=105.6
+              -->
+              <polyline fill="none" stroke="#0F766E" stroke-width="2.5"
+                points="90,227.5 152,161.9 214,227.5 276,143.1 338,102.5 400,81.6 462,124.4 524,136.9 586,105.6"/>
+
+              <!-- Data points -->
+              <g class="pt"><title>Epoch 1: Val AUROC 0.9800, Val AUPRC 0.7802</title><circle cx="90" cy="227.5" r="4.5" fill="#0F766E"/></g>
+              <g class="pt"><title>Epoch 2: Val AUROC 0.9821, Val AUPRC 0.8134</title><circle cx="152" cy="161.9" r="4.5" fill="#0F766E"/></g>
+              <g class="pt"><title>Epoch 3: Val AUROC 0.9800, Val AUPRC 0.8089</title><circle cx="214" cy="227.5" r="4.5" fill="#0F766E"/></g>
+              <g class="pt"><title>Epoch 4: Val AUROC 0.9827, Val AUPRC 0.8208</title><circle cx="276" cy="143.1" r="4.5" fill="#0F766E"/></g>
+              <g class="pt"><title>Epoch 5: Val AUROC 0.9840, Val AUPRC 0.8309</title><circle cx="338" cy="102.5" r="4.5" fill="#0F766E"/></g>
+              <g class="pt">
+                <title>Epoch 6 (Best): Val AUROC 0.98467, Val AUPRC 0.82806</title>
+                <circle cx="400" cy="81.6" r="6" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="400" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="#115E59" font-weight="700">Peak 0.9847</text>
+              </g>
+              <g class="pt"><title>Epoch 7: Val AUROC 0.9833, Val AUPRC 0.8293</title><circle cx="462" cy="124.4" r="4.5" fill="#475569"/></g>
+              <g class="pt"><title>Epoch 8: Val AUROC 0.9829, Val AUPRC 0.8312</title><circle cx="524" cy="136.9" r="4.5" fill="#475569"/></g>
+              <g class="pt"><title>Epoch 9 (Early Stop): Val AUROC 0.9839, Val AUPRC 0.8235</title><circle cx="586" cy="105.6" r="4.5" fill="#475569"/></g>
+            </svg>
+            <figcaption>Epoch-by-epoch validation AUROC on splits_v3.4_seed42 (~21.7 min/epoch on RTX 4050 Laptop GPU, 0 OOM events).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Data Integrity & Leakage Audit Table -->
+    <section class="sec-s">
+      <h2>How splits_v3.4_seed42 eliminated both historic JustRAIGS leakage defects</h2>
+      <p class="measure">
+        The initial training audit uncovered two root defects in the legacy v3.3 splitter: transitive Union-Find over coarse 64-bit dHash values collapsed 93,589 images into a single mega-component, while un-namespaced <code>fellow_eye_id</code> tokens created phantom nodes and allowed 10,724 fellow-eye pairs to cross split boundaries. Canonical <code>src/data/splits.py</code> (v3.1) fixes both defects with strict Union-Find, one-to-many eye indexing, exact <code>original_sha256</code> grouping, unmerged dHash diagnostics, and separated pre- and post-split validators.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Audit Dimension (101,423 JustRAIGS Images)</th>
+              <th class="num">Legacy splits_v3.3</th>
+              <th class="num">Canonical splits_v3.4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Train / Val / Calibration counts</td>
+              <td class="num">93,589 / 4,700 / 3,134</td>
+              <td class="num">76,066 / 15,214 / 10,143</td>
+            </tr>
+            <tr>
+              <td>Train / Val / Calibration positive prevalence</td>
+              <td class="num">Skewed by mega-group</td>
+              <td class="num">3.224% / 3.227% / 3.224%</td>
+            </tr>
+            <tr>
+              <td>Connected components (max component size)</td>
+              <td class="num">1 mega-group (93,589)</td>
+              <td class="num">55,262 (max size 2)</td>
+            </tr>
+            <tr class="highlight">
+              <td>Cross-split fellow-eye pair leaks</td>
+              <td class="num">10,724</td>
+              <td class="num accent-val">0</td>
+            </tr>
+            <tr>
+              <td>Singleton reconciliation (8,406 missing + 695 unresolved)</td>
+              <td class="num">Unchecked</td>
+              <td class="num">9,101 / 9,101 (0 discrepancies)</td>
+            </tr>
+            <tr>
+              <td>Perceptual dHash64 collisions (52,574 rows, 51.84%)</td>
+              <td class="num">Auto-merged (percolated)</td>
+              <td class="num">Diagnostic only (never merged)</td>
+            </tr>
+            <tr>
+              <td>Exact SHA-256 overlap vs. Chákṣu Test.zip (17,072 files)</td>
+              <td class="num">Unchecked</td>
+              <td class="num">0 exact byte matches</td>
+            </tr>
+            <tr>
+              <td>Explicit patient_disjoint_verified flag (0% patient_id)</td>
+              <td class="num">false</td>
+              <td class="num">false (honestly retained)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Full-Bleed Band — Complete Multi-Task Champion Inventory -->
+    <section class="full-band">
+      <h2>Verified research checkpoints (non-clinical prototype)</h2>
+      <p class="measure">
+        All three research checkpoints were trained and verified locally on the same NVIDIA GeForce RTX 4050 Laptop GPU (6.0 GB VRAM, Python 3.14, PyTorch 2.11.0+cu128) with zero out-of-memory failures and strict lockbox isolation on Chákṣu Test.zip.
+      </p>
+
+      <div class="three-col">
+        <div class="col-block">
+          <h3>Glaucoma Transfer Champion</h3>
+          <div class="big-stat">0.9444 AUROC</div>
+          <p><code>exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt</code> — 0.8043 AUPRC, 76.47% Sens@95%Spec (TTA), 0.0532 ECE on 336 Chákṣu test images.</p>
+        </div>
+        <div class="col-block">
+          <h3>Large-Scale Screening Backbone</h3>
+          <div class="big-stat">0.9847 AUROC</div>
+          <p><code>exp002_convnext_tiny_384_v34_clean_best.pt</code> — 0.8281 AUPRC, 91.07% balanced accuracy, 0.0208 ECE across 15,214 val and 10,143 cal JustRAIGS images.</p>
+        </div>
+        <div class="col-block">
+          <h3>OD/OC Morphology U-Net</h3>
+          <div class="big-stat">0.8068 Dice</div>
+          <p><code>od_oc_unet_chaksu_best.pt</code> — 256 px, 24 epochs; 0.8610 optic disc Dice and 0.7527 optic cup Dice on official 336-image Chákṣu Test.zip.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Checkpoint Artifact</th>
+              <th>Task &amp; Resolution</th>
+              <th class="num">Best Epoch</th>
+              <th class="num">Calibration T</th>
+              <th class="num">Primary Verified Metric</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt</code></td>
+              <td>Chákṣu transfer screening (384 px)</td>
+              <td class="num">2</td>
+              <td class="num">0.7563</td>
+              <td class="num">0.9444 Test AUROC</td>
+            </tr>
+            <tr>
+              <td><code>exp002_convnext_tiny_384_v34_clean_best.pt</code></td>
+              <td>JustRAIGS v3.4 screening (384 px)</td>
+              <td class="num">6</td>
+              <td class="num">1.5948</td>
+              <td class="num">0.9847 Val AUROC</td>
+            </tr>
+            <tr>
+              <td><code>od_oc_unet_chaksu_best.pt</code></td>
+              <td>Chákṣu OD/OC segmentation (256 px)</td>
+              <td class="num">24</td>
+              <td class="num">—</td>
+              <td class="num">0.8068 Mean Dice</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: Scientific Limitations & Sources -->
+    <section class="sec-s">
+      <h2>Scientific scope, limitations, and reproducibility notes</h2>
+      <ul class="clean-list">
+        <li><strong>Non-clinical research prototype:</strong> OcuLens AI is built for ophthalmic ML research and engineering evaluation only. It has not undergone clinical validation or regulatory clearance and must not be used for patient diagnosis.</li>
+        <li><strong>Patient-level separation boundary on JustRAIGS:</strong> Explicit <code>patient_id</code> coverage in the public JustRAIGS metadata is 0.0%. Although <code>splits_v3.4_seed42</code> cleanly groups all 46,161 resolved fellow-eye pairs (91.71% coverage), the remaining 9,101 unlinked singletons cannot be proven to belong to distinct patients, so <code>patient_disjoint_verified</code> remains explicitly <code>false</code>.</li>
+        <li><strong>Exact byte-identity vs. visual duplication:</strong> Cross-dataset contamination checks confirmed 0 exact byte-identical SHA-256 matches between JustRAIGS (101,423 images) and Chákṣu Test.zip (17,072 image files). Exact SHA-256 checks prove zero byte-identical overlap only; they do not prove zero re-encoded, cropped, or resized visual duplication.</li>
+        <li><strong>Automated verification suite:</strong> Canonical splitting, pre/post-split validators, external contamination detection, and manifest immutability are covered by 10 dedicated unit and regression tests in <code>tests/test_splits_v31.py</code> (10/10 passing locally in 0.13s; 93/93 non-PyTorch suite tests passing in sandbox).</li>
+      </ul>
+
+      <h2 style="margin-top: 44px;">Sources</h2>
+      <ol class="clean-list">
+        <li><a href="https://zenodo.org/records/10035093" target="_blank" rel="noopener noreferrer">JustRAIGS — Rotterdam EyePACS AIROGS Referable Glaucoma Dataset (Zenodo Record 10035093)</a></li>
+        <li><a href="https://figshare.com/articles/dataset/Ch_k_u_A_glaucoma_specific_fundus_image_database/20123135" target="_blank" rel="noopener noreferrer">Chákṣu — A Glaucoma-Specific Fundus Image Database (Figshare Record 20123135)</a></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

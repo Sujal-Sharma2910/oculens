@@ -1,0 +1,121 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "OcuLens: 1. Setup Local Python (.venv + PyTorch CUDA)",
+      "type": "shell",
+      "windows": {
+        "command": "powershell -ExecutionPolicy Bypass -File platforms/local_vscode/setup_windows.ps1"
+      },
+      "linux": {
+        "command": "bash platforms/local_vscode/setup_linux.sh"
+      },
+      "osx": {
+        "command": "bash platforms/local_vscode/setup_linux.sh"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 2. Check RTX 4050 GPU & Run U-Net CUDA Smoke Test",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "platforms/hpc/gpu_smoke.py",
+        "--output-json",
+        "reports/rtx4050_gpu_smoke.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 3. Download Ch\u00e1k\u1e63u Archives (Train.zip + Test.zip)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "scripts/download_chaksu_archives.py",
+        "--out-dir",
+        "data/chaksu"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 4. Prepare Ch\u00e1k\u1e63u STAPLE Manifest (Zero Extraction)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "scripts/prepare_chaksu_manifest.py",
+        "--dataset-root",
+        "data/chaksu",
+        "--out-manifest-csv",
+        "artifacts/manifests/chaksu_train_val.csv",
+        "--val-fraction",
+        "0.2",
+        "--seed",
+        "42"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 5. Train Next 4-Epoch Chunk on RTX 4050 (Auto-Resume)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "platforms/local_vscode/run_rtx4050_chunks.py",
+        "--mode",
+        "single-chunk"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 6. Train ALL Chunks Sequentially (4-Epoch Checkpoints, Auto-Resume)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "platforms/local_vscode/run_rtx4050_chunks.py",
+        "--mode",
+        "all-chunks",
+        "--cooldown-seconds",
+        "15"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 7. Evaluate Best Checkpoint on Official Ch\u00e1k\u1e63u Test.zip",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "scripts/evaluate_chaksu_official_test.py",
+        "--checkpoint",
+        "artifacts/checkpoints/od_oc_unet_chaksu_best.pt",
+        "--test-manifest-csv",
+        "artifacts/manifests/chaksu_train_val_official_test.csv",
+        "--base-dir",
+        "data/chaksu",
+        "--out-json",
+        "reports/chaksu_official_test_metrics.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "OcuLens: 8. Run Full Unit Test Suite",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

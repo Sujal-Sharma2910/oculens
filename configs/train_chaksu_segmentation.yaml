@@ -1,0 +1,39 @@
+# OcuLens AI v3.3.10 — Chákṣu OD/OC Segmentation Configuration (Single-GPU HPC Default)
+# NOTE: Run a small benchmark on your allocated HPC GPU before finalizing batch_size, image_size, and num_workers.
+experiment_id: chaksu_od_oc_unet_hpc_v1
+task: segmentation
+dataset_id: chaksu
+registry_path: configs/datasets.yaml
+ground_truth_fusion: STAPLE
+official_test_excluded: true
+
+model:
+  architecture: od_oc_unet
+  in_channels: 3
+  out_channels: 2  # Channel 0: Optic Disc (OD), Channel 1: Optic Cup (OC)
+
+training:
+  loss: soft_dice_bce
+  optimizer: adamw
+  lr: 0.001          # Override via --lr after small benchmark
+  weight_decay: 0.0001
+  scheduler: cosine_annealing
+  epochs: 25         # Override via --epochs
+  batch_size: 8      # Override via --batch-size after small benchmark
+  image_size: 256    # Override via --image-size
+  num_workers: 4     # Override via --num-workers
+  use_amp: true      # Enabled automatically when CUDA is available
+  seed: 42
+
+evaluation:
+  metrics:
+    - od_dice
+    - od_iou
+    - od_precision
+    - od_recall
+    - oc_dice
+    - oc_iou
+    - oc_precision
+    - oc_recall
+    - mean_dice
+  best_checkpoint_metric: mean_dice

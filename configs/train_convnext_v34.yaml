@@ -1,0 +1,49 @@
+﻿experiment_id: exp002_convnext_tiny_384_v34_clean
+dataset_version: justraigs_zenodo_10035093_v1
+split_version: splits_v3.4_seed42
+seed: 42
+data:
+  manifest_csv: data/splits/justraigs_splits_v3.4_seed42.csv
+  image_col: image_path
+  label_col: label
+  split_col: split
+  image_size: 384
+  crop_fov: true
+  apply_clahe: false
+  num_workers: 2
+  pin_memory: true
+model:
+  architecture: convnext_tiny
+  pretrained: true
+  dropout: 0.35
+training:
+  epochs: 10
+  batch_size: 4
+  grad_accum_steps: 8
+  auto_oom_fallback: true
+  amp: true
+  loss: weighted_bce
+  pos_weight: 8.0
+  focal_gamma: 2.0
+  class_balanced_sampler: false
+  optimizer: adamw
+  lr: 0.0002
+  backbone_lr_mult: 0.15
+  weight_decay: 0.01
+  warmup_epochs: 1
+  early_stopping_patience: 3
+  checkpoint_every_n_epochs: 1
+uncertainty:
+  mc_dropout_passes: 20
+  abstention_entropy_threshold: 0.45
+outputs:
+  checkpoint_dir: artifacts/checkpoints
+  ledger_csv: reports/experiment_ledger.csv
+  history_dir: reports/training_history
+task: glaucoma_screening
+training_datasets:
+- justraigs
+external_evaluation_datasets:
+- chaksu
+registry_path: configs/datasets.yaml
+

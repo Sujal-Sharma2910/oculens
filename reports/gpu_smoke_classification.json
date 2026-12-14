@@ -1,0 +1,13 @@
+{
+  "status": "NOT_EXECUTED",
+  "task": "classification",
+  "reason": "Missing required packages for task='classification': ['torch', 'timm']",
+  "installed_packages": {},
+  "missing_packages": [
+    "torch",
+    "torchvision",
+    "timm"
+  ],
+  "cuda_available": false,
+  "cuda_tested": false
+}

@@ -1,0 +1,51 @@
+# EXP005-E: Multi-Center (JustRAIGS + Chákṣu + Scrubbed SMDG-19) Foundation ViT (DINOv2 / RETFound)
+# Uses natural_repeat sampling + photometric DG + EMA for strong CNN+ViT ensemble diversity.
+experiment_id: exp005e_dinov2_multicenter_smdg_dg
+hypothesis: >
+  Training DINOv2 ViT-B/14 (or RETFound CFP if retfound_weights_path is set) on the
+  expanded multi-center cohort (JustRAIGS + Chákṣu + scrubbed SMDG-19) with natural-repeat
+  sampling and photometric DG will boost both single-model ViT generalization and the
+  exp005d + exp005e CNN+ViT ensemble on unseen Spanish PAPILA.
+
+safeguards:
+  official_test_excluded: true
+  papila_untouched: true
+  preserve_existing_checkpoints: true
+  allow_vertical_flip: false
+
+model:
+  architecture: vit_base_patch14_dinov2.lvd142m
+  retfound_weights_path: ""  # Optional: local RETFound_cfp_weights.pth (switches to vit_large_patch16_224)
+  init_checkpoint: ""
+  fine_tune_mode: partial
+  unfreeze_last_n_blocks: 4
+  dropout: 0.3
+  image_size: 392
+  grad_checkpointing: true
+
+data:
+  justraigs_manifest: data/splits/justraigs_splits_v3.4_seed42.csv
+  chaksu_dir: data/chaksu
+  smdg_scrubbed_csv: experiments/exp005/artifacts/smdg19_scrubbed_manifest.csv
+  sampling_mode: natural_repeat
+  justraigs_neg_replay: 4000
+  chaksu_repeat: 4
+  smdg_repeat: 1
+  augmentation_mode: exp005_photometric_dg
+
+training:
+  seed: 42
+  epochs: 8
+  warmup_epochs: 1
+  batch_size: 4
+  grad_accum_steps: 8
+  lr: 2.0e-4
+  backbone_lr_mult: 0.10
+  weight_decay: 0.03
+  loss: weighted_bce
+  pos_weight: 1.5
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  use_ema: true
+  ema_decay: 0.995
+  amp: true

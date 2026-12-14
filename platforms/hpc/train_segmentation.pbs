@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#PBS -N oculens_chaksu_odoc
+#PBS -j oe
+set -euo pipefail
+PROJECT_ROOT="${OCULENS_PROJECT_ROOT:-${PBS_O_WORKDIR}}"
+DATA_ROOT="${OCULENS_MANIT_DATA_ROOT:-$HOME/OcuLens-AI-data}"
+CHAKSU_ROOT="$DATA_ROOT/chaksu"; MANIFEST_ROOT="$DATA_ROOT/manifests"
+PYTHON_BIN="${PYTHON_BIN:-$HOME/.conda/envs/oculens-hpc/bin/python}"
+export OCULENS_HPC_SCHEDULER=pbs OCULENS_PROJECT_ROOT="$PROJECT_ROOT"
+export OCULENS_DATA_ROOT="$CHAKSU_ROOT" OCULENS_SCRATCH_ROOT="${TMPDIR:-$DATA_ROOT/job_tmp}"
+export OCULENS_CHECKPOINT_DIR="$DATA_ROOT/checkpoints" OCULENS_LOG_DIR="$DATA_ROOT/logs" OCULENS_REPORT_DIR="$DATA_ROOT/reports"
+export OCULENS_REQUIRE_CUDA=1 PYTHONPATH="$PROJECT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$OCULENS_CHECKPOINT_DIR" "$OCULENS_LOG_DIR" "$OCULENS_REPORT_DIR"
+exec > >(tee -a "$OCULENS_LOG_DIR/train_${PBS_JOBID:-manual}.log") 2>&1
+cd "$PROJECT_ROOT"
+[[ -x "$PYTHON_BIN" ]] || { echo "Python not found: $PYTHON_BIN" >&2; exit 2; }
+[[ -f "$CHAKSU_ROOT/Train.zip" && -f "$CHAKSU_ROOT/Test.zip" ]] || { echo 'Chákṣu Train.zip/Test.zip missing; run setup/download job.' >&2; exit 2; }
+[[ -f "$MANIFEST_ROOT/chaksu_train_val.csv" ]] || { echo 'Training manifest missing; run setup/download job.' >&2; exit 2; }
+command -v nvidia-smi >/dev/null || { echo 'nvidia-smi unavailable; refusing CPU training.' >&2; exit 3; }
+nvidia-smi
+"$PYTHON_BIN" - <<'PY'
+import torch
+if not torch.cuda.is_available(): raise SystemExit('CUDA unavailable; refusing CPU fallback in MANIT GPU job.')
+torch.cuda.init()
+if not torch.cuda.device_count(): raise SystemExit('No allocated CUDA GPU visible.')
+for i in range(torch.cuda.device_count()):
+    p = torch.cuda.get_device_properties(i)
+    print(f'GPU {i}: {p.name}; VRAM={p.total_memory / 1024**3:.2f} GiB')
+PY
+"$PYTHON_BIN" platforms/hpc/detect_environment.py
+"$PYTHON_BIN" platforms/hpc/preflight.py --dataset-id chaksu --task segmentation \
+  --manifest-csv "$MANIFEST_ROOT/chaksu_train_val.csv" --base-dir "$CHAKSU_ROOT"
+RESUME_ARGS=()
+if [[ "${OCULENS_RESUME:-1}" == 1 && -f "$OCULENS_CHECKPOINT_DIR/od_oc_unet_chaksu_latest.pt" ]]; then
+  RESUME_ARGS=(--resume-from "$OCULENS_CHECKPOINT_DIR/od_oc_unet_chaksu_latest.pt")
+fi
+bash platforms/hpc/run_training.sh \
+  --dataset-id chaksu --manifest-csv "$MANIFEST_ROOT/chaksu_train_val.csv" --base-dir "$CHAKSU_ROOT" \
+  --epochs "${OCULENS_EPOCHS:-25}" --batch-size "${OCULENS_BATCH_SIZE:-8}" \
+  --num-workers "${OCULENS_NUM_WORKERS:-4}" --image-size "${OCULENS_IMAGE_SIZE:-256}" \
+  --seed "${OCULENS_SEED:-42}" "${RESUME_ARGS[@]}"
+echo '[DONE] Training process ended. Check ledger and latest/best checkpoints before submitting a resume job.'

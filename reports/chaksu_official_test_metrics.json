@@ -1,0 +1,42 @@
+{
+  "evaluation": "official_chaksu_test",
+  "split": "official_test",
+  "sample_count": 336,
+  "device": "cuda",
+  "checkpoint": "artifacts\\checkpoints\\od_oc_unet_chaksu_best.pt",
+  "test_manifest": "artifacts\\manifests\\chaksu_train_val_official_test.csv",
+  "manifest_audit": {
+    "manifest_mode": "archive",
+    "n_rows": 336,
+    "split_counts": {
+      "train": 0,
+      "val": 0,
+      "test": 336
+    },
+    "all_paths_verified": true,
+    "decoded_samples_checked": 5,
+    "sample_image_shape": [
+      1440,
+      1920,
+      3
+    ],
+    "sample_mask_shape": [
+      2,
+      1440,
+      1920
+    ]
+  },
+  "metrics": {
+    "od_dice": 0.86097,
+    "od_iou": 0.77737,
+    "od_precision": 0.91549,
+    "od_recall": 0.84285,
+    "oc_dice": 0.75268,
+    "oc_iou": 0.63221,
+    "oc_precision": 0.7959,
+    "oc_recall": 0.76379,
+    "mean_dice": 0.80683
+  },
+  "warning": "Single-dataset research evaluation; not clinical validation.",
+  "visualizations_saved": 8
+}

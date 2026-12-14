@@ -1,0 +1,154 @@
+{
+  "timestamp_utc": "2026-12-04T08:46:06.408289+00:00",
+  "official_record_url": "https://zenodo.org/records/10035093",
+  "zenodo_api_url": "https://zenodo.org/api/records/10035093",
+  "licensing_gate": {
+    "enabled_for_training": false,
+    "license_status": "CONFLICT_REQUIRES_CLARIFICATION",
+    "license_clarification": {
+      "written_permission_obtained": false,
+      "verification_date": null,
+      "verified_by": null,
+      "ml_training_permitted": null,
+      "fine_tuning_permitted": null,
+      "derived_weights_permitted": null,
+      "non_commercial_research_permitted": null,
+      "publication_permitted": null,
+      "weight_sharing_permitted": null
+    },
+    "acquisition_authorized": false,
+    "gate_message": "LOCKED: Obtain written clarification on CC BY-NC-SA vs CC BY-NC-ND 4.0 and record written_permission_obtained: true + verification_date in configs/datasets.yaml."
+  },
+  "zenodo_live_audit": {
+    "status": "verified_live",
+    "data": {
+      "record_id": 10035093,
+      "access_right": "open",
+      "license_id": "cc-by-nc-nd-4.0",
+      "file_count": 7,
+      "total_size_gb": 50.464,
+      "files": [
+        {
+          "filename": "JustRAIGS_Train_0.zip",
+          "size_bytes": 9264600703,
+          "size_gb": 8.628,
+          "checksum": "md5:b77f8679cc02a2fafe9953abff89fafb",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_0.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_1.zip",
+          "size_bytes": 9327768021,
+          "size_gb": 8.687,
+          "checksum": "md5:fd21d85eafb54bd1d3f6190c739246d0",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_1.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_2.zip",
+          "size_bytes": 9343376218,
+          "size_gb": 8.702,
+          "checksum": "md5:aff8fb52e068fc1050e6a8f32238a638",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_2.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_3.zip",
+          "size_bytes": 9300847661,
+          "size_gb": 8.662,
+          "checksum": "md5:a411fd5cd1cebdaeedb5727204abdfba",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_3.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_4.zip",
+          "size_bytes": 9255450216,
+          "size_gb": 8.62,
+          "checksum": "md5:0fb8cd04c0d39a93ce97f05ec4b109e4",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_4.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_5.zip",
+          "size_bytes": 7683877847,
+          "size_gb": 7.156,
+          "checksum": "md5:76fa9a9f131a866054206392f7f1bfc6",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_5.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_labels.csv",
+          "size_bytes": 9205084,
+          "size_gb": 0.009,
+          "checksum": "md5:0d01181f067f57ece1e7e1f07167a78e",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_labels.csv/content"
+        }
+      ],
+      "archive_count": 6,
+      "label_csv_count": 1,
+      "archives": [
+        {
+          "filename": "JustRAIGS_Train_0.zip",
+          "size_bytes": 9264600703,
+          "size_gb": 8.628,
+          "checksum": "md5:b77f8679cc02a2fafe9953abff89fafb",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_0.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_1.zip",
+          "size_bytes": 9327768021,
+          "size_gb": 8.687,
+          "checksum": "md5:fd21d85eafb54bd1d3f6190c739246d0",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_1.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_2.zip",
+          "size_bytes": 9343376218,
+          "size_gb": 8.702,
+          "checksum": "md5:aff8fb52e068fc1050e6a8f32238a638",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_2.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_3.zip",
+          "size_bytes": 9300847661,
+          "size_gb": 8.662,
+          "checksum": "md5:a411fd5cd1cebdaeedb5727204abdfba",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_3.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_4.zip",
+          "size_bytes": 9255450216,
+          "size_gb": 8.62,
+          "checksum": "md5:0fb8cd04c0d39a93ce97f05ec4b109e4",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_4.zip/content"
+        },
+        {
+          "filename": "JustRAIGS_Train_5.zip",
+          "size_bytes": 7683877847,
+          "size_gb": 7.156,
+          "checksum": "md5:76fa9a9f131a866054206392f7f1bfc6",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_5.zip/content"
+        }
+      ],
+      "label_csvs": [
+        {
+          "filename": "JustRAIGS_Train_labels.csv",
+          "size_bytes": 9205084,
+          "size_gb": 0.009,
+          "checksum": "md5:0d01181f067f57ece1e7e1f07167a78e",
+          "download_url": "https://zenodo.org/api/records/10035093/files/JustRAIGS_Train_labels.csv/content"
+        }
+      ],
+      "has_expected_seven_file_layout": true
+    }
+  },
+  "storage_feasibility": {
+    "disk_path": "D:\\ashu chachu\\OcuLens-AI-v3.3.11-VSCode-RTX4050\\OcuLens-AI",
+    "disk_total_gb": 476.94,
+    "disk_free_gb": 189.5,
+    "benchmark_sample_note": "Synthetic 512x512 high-entropy RGB benchmark (upper-bound JPEG size; re-run with real fundus image for exact ratio).",
+    "measured_kb_per_512px_jpeg_q95": 556.88,
+    "projected_tar_shards_gb": 53.87,
+    "projected_manifest_gb": 0.047,
+    "projected_checkpoints_gb": 1.5,
+    "projected_sequential_temp_gb": 19.14,
+    "min_required_sequential_gb": 74.56,
+    "sequential_processing_feasible": true,
+    "full_simultaneous_extract_feasible": true,
+    "raw_archive_deletion_policy": "NEVER automatic; requires explicit user confirmation after full verification."
+  }
+}

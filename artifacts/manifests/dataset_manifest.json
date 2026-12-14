@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-14T08:16:53.073370+00:00",
+  "glaucoma_lockbox_hashes": 823,
+  "dr_lockbox_hashes": 2190,
+  "cross_split_exact_overlaps": 0,
+  "datasets": [
+    {
+      "name": "JustRAIGS",
+      "task": "glaucoma_pretraining",
+      "split_version": "splits_v3.4_seed42",
+      "lockbox_protected": true
+    },
+    {
+      "name": "Chaksu (Bosch, Forus, Remidio)",
+      "task": "glaucoma_and_od_oc_segmentation",
+      "official_test_n": 336,
+      "lockbox_protected": true
+    },
+    {
+      "name": "SMDG-19",
+      "task": "glaucoma_multicenter_training",
+      "lockbox_protected": true
+    },
+    {
+      "name": "PAPILA",
+      "task": "glaucoma_external_zero_shot",
+      "definite_n": 420,
+      "used_in_training": false
+    },
+    {
+      "name": "APTOS 2019 + DDR",
+      "task": "diabetic_retinopathy_training",
+      "train_n": 14184,
+      "val_n": 1774
+    },
+    {
+      "name": "Messidor-2 & IDRiD",
+      "task": "diabetic_retinopathy_external_zero_shot",
+      "messidor2_n": 1744,
+      "idrid_n": 455,
+      "used_in_training": false
+    }
+  ],
+  "split_configs": []
+}

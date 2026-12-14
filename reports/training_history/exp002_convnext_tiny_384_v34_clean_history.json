@@ -1,0 +1,95 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.27091,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98005,
+      "val_pr_auc": 0.78023,
+      "val_f1": 0.58992,
+      "val_balanced_accuracy": 0.92246
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17727,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98215,
+      "val_pr_auc": 0.81341,
+      "val_f1": 0.72253,
+      "val_balanced_accuracy": 0.88849
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.15286,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98004,
+      "val_pr_auc": 0.80887,
+      "val_f1": 0.71567,
+      "val_balanced_accuracy": 0.87091
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.13046,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98274,
+      "val_pr_auc": 0.82079,
+      "val_f1": 0.67455,
+      "val_balanced_accuracy": 0.92396
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11275,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98396,
+      "val_pr_auc": 0.83092,
+      "val_f1": 0.63578,
+      "val_balanced_accuracy": 0.93835
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.09047,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98467,
+      "val_pr_auc": 0.82806,
+      "val_f1": 0.7079,
+      "val_balanced_accuracy": 0.91069
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.06973,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.9833,
+      "val_pr_auc": 0.82929,
+      "val_f1": 0.72263,
+      "val_balanced_accuracy": 0.89616
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.05957,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.9829,
+      "val_pr_auc": 0.83116,
+      "val_f1": 0.73881,
+      "val_balanced_accuracy": 0.89698
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.04791,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98394,
+      "val_pr_auc": 0.82352,
+      "val_f1": 0.6918,
+      "val_balanced_accuracy": 0.91931
+    }
+  ],
+  "oom_recovery_events": []
+}

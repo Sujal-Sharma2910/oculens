@@ -1,0 +1,49 @@
+# EXP005-D: Multi-Center (JustRAIGS + Chákṣu + Scrubbed SMDG-19) ConvNeXt-Tiny
+# Combines exp004's proven gentle natural-repeat sampling with exp005b's photometric DG + EMA.
+experiment_id: exp005d_convnext_multicenter_smdg_dg
+hypothesis: >
+  Replacing aggressive 50/50 minority oversampling (which hurt exp005a/b by repeating
+  Chákṣu positives ~18x/epoch) with exp004's gentler natural-repeat sampling, combined
+  with exp005b's anatomically safe photometric DG, EMA, and scrubbed SMDG-19 multi-center
+  data, will surpass exp004 (0.8744) on unseen Spanish PAPILA.
+
+safeguards:
+  official_test_excluded: true
+  papila_untouched: true
+  preserve_existing_checkpoints: true
+  allow_vertical_flip: false
+
+model:
+  architecture: convnext_tiny
+  init_checkpoint: artifacts/checkpoints/exp002_convnext_tiny_384_v34_clean_best.pt
+  fine_tune_mode: full
+  dropout: 0.3
+  image_size: 384
+  grad_checkpointing: false
+
+data:
+  justraigs_manifest: data/splits/justraigs_splits_v3.4_seed42.csv
+  chaksu_dir: data/chaksu
+  smdg_scrubbed_csv: experiments/exp005/artifacts/smdg19_scrubbed_manifest.csv
+  sampling_mode: natural_repeat  # natural_repeat (exp004-style) | source_balanced
+  justraigs_neg_replay: 4000
+  chaksu_repeat: 4
+  smdg_repeat: 1
+  augmentation_mode: exp005_photometric_dg
+
+training:
+  seed: 42
+  epochs: 6
+  warmup_epochs: 1
+  batch_size: 4
+  grad_accum_steps: 8
+  lr: 6.0e-5
+  backbone_lr_mult: 0.25
+  weight_decay: 0.02
+  loss: weighted_bce
+  pos_weight: 1.5
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  use_ema: true
+  ema_decay: 0.995
+  amp: true

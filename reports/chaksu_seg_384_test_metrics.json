@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETED",
+  "evaluation": "official_chaksu_test_seg_384_aug_tta",
+  "image_size": 384,
+  "sample_count": 336,
+  "best_val_mean_dice": 0.79592,
+  "checkpoint": "artifacts\\checkpoints\\od_oc_unet_chaksu_384_best.pt",
+  "test_metrics": {
+    "od_dice": 0.82292,
+    "od_iou": 0.71884,
+    "od_precision": 0.87867,
+    "od_recall": 0.80098,
+    "oc_dice": 0.69813,
+    "oc_iou": 0.56591,
+    "oc_precision": 0.73605,
+    "oc_recall": 0.72586,
+    "mean_dice": 0.76053
+  },
+  "baseline_256_mean_dice": 0.80683,
+  "delta_mean_dice_vs_256": -0.0463,
+  "warning": "Single-dataset research evaluation on Ch\u00e1k\u1e63u STAPLE masks; not clinical validation."
+}

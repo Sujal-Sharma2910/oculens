@@ -1,0 +1,46 @@
+{
+  "experiment_id": "exp004_joint_multicenter_dg_convnext_tiny_384",
+  "best_epoch": 3,
+  "cal_temperature": 2.17034,
+  "duration_min": 75.14,
+  "checkpoint_path": "artifacts\\checkpoints\\exp004_joint_multicenter_dg_convnext_tiny_384_best.pt",
+  "chaksu_official_test": {
+    "auroc": 0.93065,
+    "auprc": 0.77847,
+    "ece": 0.04475,
+    "brier": 0.06574,
+    "oracle_sens_at_95_spec": 0.7451,
+    "at_0.50": {
+      "sens": 0.4902,
+      "spec": 0.97193,
+      "f1": 0.59524
+    }
+  },
+  "papila_unseen_external": {
+    "auroc": 0.87432,
+    "auprc": 0.76764,
+    "ece": 0.09464,
+    "brier": 0.10121,
+    "oracle_sens_at_95_spec": 0.55172,
+    "at_0.50": {
+      "sens": 0.50575,
+      "spec": 0.97598,
+      "f1": 0.63309
+    },
+    "mean_prob_healthy": 0.0376,
+    "mean_prob_suspect": 0.1327,
+    "mean_prob_glaucoma": 0.4914
+  },
+  "papila_ensemble_exp002_plus_exp004_logit": {
+    "auroc": 0.87122,
+    "auprc": 0.77057,
+    "ece": 0.10389,
+    "brier": 0.10006,
+    "oracle_sens_at_95_spec": 0.57471,
+    "at_0.50": {
+      "sens": 0.47126,
+      "spec": 0.997,
+      "f1": 0.63566
+    }
+  }
+}

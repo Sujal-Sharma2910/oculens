@@ -1,0 +1,12 @@
+# Experiment B — Multi-Country Training Ablation (JustRAIGS US + Harmonized BRSET Brazil)
+experiment_id: "exp_b_justraigs_plus_brset"
+seed: 42
+training_datasets: ["justraigs", "brset"]
+# BRSET is strictly removed from external evaluation in Experiment B!
+external_evaluation_datasets:
+  - "refuge"
+  - "rim_one_dl"
+  - "g1020"
+  - "papila"
+  - "chaksu"
+notes: "Tests whether adding Brazilian multi-center clinical data improves generalization to unseen China, Spain, Germany, and India cohorts."

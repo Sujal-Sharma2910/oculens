@@ -1,0 +1,13 @@
+# Optional NVIDIA GPU override for Windows WSL2 / Linux hosts with NVIDIA Container Toolkit
+# Usage: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+services:
+  backend:
+    environment:
+      OCULENS_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

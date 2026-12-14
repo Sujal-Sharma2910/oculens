@@ -1,0 +1,1051 @@
+{
+  "phase1_integrity_audit": {
+    "base_dir": "external_unseen_papila\\PapilaDB-PAPILA-17f8fa7746adb20275b5b6a0d99dc9dfe3007e9f",
+    "total_images_matched": 488,
+    "unique_patients": 244,
+    "n_healthy_0": 333,
+    "n_glaucoma_1": 87,
+    "n_suspect_2": 68,
+    "n_definite_binary": 420,
+    "definite_prevalence": 0.20714,
+    "duplicate_sha256_within_papila": 0,
+    "bilateral_patients_in_definite": 210
+  },
+  "phase2_domain_shift": {
+    "papila": {
+      "width": 2576.0,
+      "height": 1934.0,
+      "aspect_ratio": 1.332,
+      "fg_ratio": 0.8044,
+      "r_mean": 0.4634,
+      "g_mean": 0.159,
+      "b_mean": 0.0791,
+      "r_std": 0.0939,
+      "g_std": 0.0488,
+      "b_std": 0.0242,
+      "l_mean": 71.1977,
+      "l_std": 16.9042
+    },
+    "chaksu_exact_sha256_overlap": 0,
+    "chaksu": {
+      "width": 2345.2411,
+      "height": 2878.7321,
+      "aspect_ratio": 0.8755,
+      "fg_ratio": 0.5162,
+      "r_mean": 0.3299,
+      "g_mean": 0.2296,
+      "b_mean": 0.1989,
+      "r_std": 0.134,
+      "g_std": 0.1024,
+      "b_std": 0.0935,
+      "l_mean": 69.0216,
+      "l_std": 30.0407
+    },
+    "chaksu_n_sampled": 336
+  },
+  "phase3_and_4_zero_shot_experiments": {
+    "exp002_single": {
+      "point_estimates": {
+        "auroc": 0.86697,
+        "auprc": 0.76767,
+        "ece": 0.1065,
+        "brier": 0.10329,
+        "oracle_sens_at_95_spec": 0.6092,
+        "oracle_thr_at_95_spec_in_sample": 0.11099,
+        "at_0.50": {
+          "sens": 0.44828,
+          "spec": 1.0,
+          "f1": 0.61905,
+          "tp": 39,
+          "tn": 333,
+          "fp": 0,
+          "fn": 48
+        },
+        "at_0.56": {
+          "sens": 0.43678,
+          "spec": 1.0,
+          "f1": 0.608,
+          "tp": 38,
+          "tn": 333,
+          "fp": 0,
+          "fn": 49
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.86748,
+          "ci95_low": 0.80928,
+          "ci95_high": 0.91895
+        },
+        "auprc": {
+          "mean": 0.76739,
+          "ci95_low": 0.67233,
+          "ci95_high": 0.84626
+        },
+        "sens_at_0.50": {
+          "mean": 0.44763,
+          "ci95_low": 0.32979,
+          "ci95_high": 0.56385
+        },
+        "spec_at_0.50": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "f1_at_0.50": {
+          "mean": 0.6161,
+          "ci95_low": 0.496,
+          "ci95_high": 0.72111
+        },
+        "sens_at_0.56": {
+          "mean": 0.43618,
+          "ci95_low": 0.31857,
+          "ci95_high": 0.55438
+        },
+        "spec_at_0.56": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "f1_at_0.56": {
+          "mean": 0.60495,
+          "ci95_low": 0.48321,
+          "ci95_high": 0.71331
+        },
+        "ece": {
+          "mean": 0.11053,
+          "ci95_low": 0.07485,
+          "ci95_high": 0.14817
+        },
+        "brier": {
+          "mean": 0.10323,
+          "ci95_low": 0.06946,
+          "ci95_high": 0.13877
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.0169,
+        "suspect_mean": 0.0892,
+        "glaucoma_mean": 0.4347
+      }
+    },
+    "exp002_hflip_2view": {
+      "point_estimates": {
+        "auroc": 0.86058,
+        "auprc": 0.76039,
+        "ece": 0.10497,
+        "brier": 0.10487,
+        "oracle_sens_at_95_spec": 0.58621,
+        "oracle_thr_at_95_spec_in_sample": 0.14149,
+        "at_0.50": {
+          "sens": 0.43678,
+          "spec": 1.0,
+          "f1": 0.608,
+          "tp": 38,
+          "tn": 333,
+          "fp": 0,
+          "fn": 49
+        },
+        "at_0.56": {
+          "sens": 0.42529,
+          "spec": 1.0,
+          "f1": 0.59677,
+          "tp": 37,
+          "tn": 333,
+          "fp": 0,
+          "fn": 50
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.86111,
+          "ci95_low": 0.80014,
+          "ci95_high": 0.91372
+        },
+        "auprc": {
+          "mean": 0.75997,
+          "ci95_low": 0.66085,
+          "ci95_high": 0.84141
+        },
+        "sens_at_0.50": {
+          "mean": 0.43623,
+          "ci95_low": 0.32038,
+          "ci95_high": 0.5493
+        },
+        "spec_at_0.50": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "f1_at_0.50": {
+          "mean": 0.60517,
+          "ci95_low": 0.48528,
+          "ci95_high": 0.70909
+        },
+        "sens_at_0.56": {
+          "mean": 0.42478,
+          "ci95_low": 0.30767,
+          "ci95_high": 0.54119
+        },
+        "spec_at_0.56": {
+          "mean": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "f1_at_0.56": {
+          "mean": 0.59385,
+          "ci95_low": 0.47056,
+          "ci95_high": 0.7023
+        },
+        "ece": {
+          "mean": 0.10797,
+          "ci95_low": 0.07262,
+          "ci95_high": 0.14752
+        },
+        "brier": {
+          "mean": 0.10484,
+          "ci95_low": 0.07154,
+          "ci95_high": 0.14054
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.0183,
+        "suspect_mean": 0.0827,
+        "glaucoma_mean": 0.4274
+      }
+    },
+    "exp002_clahe": {
+      "point_estimates": {
+        "auroc": 0.85637,
+        "auprc": 0.75148,
+        "ece": 0.0952,
+        "brier": 0.10091,
+        "oracle_sens_at_95_spec": 0.6092,
+        "oracle_thr_at_95_spec_in_sample": 0.21848,
+        "at_0.50": {
+          "sens": 0.48276,
+          "spec": 0.98198,
+          "f1": 0.62222,
+          "tp": 42,
+          "tn": 327,
+          "fp": 6,
+          "fn": 45
+        },
+        "at_0.56": {
+          "sens": 0.47126,
+          "spec": 0.98198,
+          "f1": 0.61194,
+          "tp": 41,
+          "tn": 327,
+          "fp": 6,
+          "fn": 46
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.85679,
+          "ci95_low": 0.79786,
+          "ci95_high": 0.90896
+        },
+        "auprc": {
+          "mean": 0.751,
+          "ci95_low": 0.64942,
+          "ci95_high": 0.83634
+        },
+        "sens_at_0.50": {
+          "mean": 0.48288,
+          "ci95_low": 0.36665,
+          "ci95_high": 0.60526
+        },
+        "spec_at_0.50": {
+          "mean": 0.98173,
+          "ci95_low": 0.96284,
+          "ci95_high": 0.99689
+        },
+        "f1_at_0.50": {
+          "mean": 0.61952,
+          "ci95_low": 0.5082,
+          "ci95_high": 0.72581
+        },
+        "sens_at_0.56": {
+          "mean": 0.47138,
+          "ci95_low": 0.35441,
+          "ci95_high": 0.59093
+        },
+        "spec_at_0.56": {
+          "mean": 0.98173,
+          "ci95_low": 0.96284,
+          "ci95_high": 0.99689
+        },
+        "f1_at_0.56": {
+          "mean": 0.60929,
+          "ci95_low": 0.49644,
+          "ci95_high": 0.71233
+        },
+        "ece": {
+          "mean": 0.10083,
+          "ci95_low": 0.06679,
+          "ci95_high": 0.1381
+        },
+        "brier": {
+          "mean": 0.10081,
+          "ci95_low": 0.06848,
+          "ci95_high": 0.1355
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.0338,
+        "suspect_mean": 0.1328,
+        "glaucoma_mean": 0.477
+      }
+    },
+    "exp003_single": {
+      "point_estimates": {
+        "auroc": 0.84937,
+        "auprc": 0.72429,
+        "ece": 0.10131,
+        "brier": 0.12028,
+        "oracle_sens_at_95_spec": 0.52874,
+        "oracle_thr_at_95_spec_in_sample": 0.75147,
+        "at_0.50": {
+          "sens": 0.62069,
+          "spec": 0.9009,
+          "f1": 0.62069,
+          "tp": 54,
+          "tn": 300,
+          "fp": 33,
+          "fn": 33
+        },
+        "at_0.56": {
+          "sens": 0.6092,
+          "spec": 0.9039,
+          "f1": 0.61628,
+          "tp": 53,
+          "tn": 301,
+          "fp": 32,
+          "fn": 34
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.84958,
+          "ci95_low": 0.78475,
+          "ci95_high": 0.90652
+        },
+        "auprc": {
+          "mean": 0.72326,
+          "ci95_low": 0.61079,
+          "ci95_high": 0.81633
+        },
+        "sens_at_0.50": {
+          "mean": 0.62041,
+          "ci95_low": 0.49345,
+          "ci95_high": 0.74001
+        },
+        "spec_at_0.50": {
+          "mean": 0.9009,
+          "ci95_low": 0.86238,
+          "ci95_high": 0.93631
+        },
+        "f1_at_0.50": {
+          "mean": 0.61777,
+          "ci95_low": 0.5119,
+          "ci95_high": 0.71364
+        },
+        "sens_at_0.56": {
+          "mean": 0.60924,
+          "ci95_low": 0.47723,
+          "ci95_high": 0.72619
+        },
+        "spec_at_0.56": {
+          "mean": 0.90389,
+          "ci95_low": 0.86628,
+          "ci95_high": 0.93769
+        },
+        "f1_at_0.56": {
+          "mean": 0.61355,
+          "ci95_low": 0.50314,
+          "ci95_high": 0.7097
+        },
+        "ece": {
+          "mean": 0.11053,
+          "ci95_low": 0.07709,
+          "ci95_high": 0.14588
+        },
+        "brier": {
+          "mean": 0.12022,
+          "ci95_low": 0.08755,
+          "ci95_high": 0.15382
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.1056,
+        "suspect_mean": 0.3114,
+        "glaucoma_mean": 0.5893
+      }
+    },
+    "exp003_hflip_2view": {
+      "point_estimates": {
+        "auroc": 0.84726,
+        "auprc": 0.72009,
+        "ece": 0.10995,
+        "brier": 0.12049,
+        "oracle_sens_at_95_spec": 0.55172,
+        "oracle_thr_at_95_spec_in_sample": 0.67593,
+        "at_0.50": {
+          "sens": 0.58621,
+          "spec": 0.8979,
+          "f1": 0.59302,
+          "tp": 51,
+          "tn": 299,
+          "fp": 34,
+          "fn": 36
+        },
+        "at_0.56": {
+          "sens": 0.57471,
+          "spec": 0.91291,
+          "f1": 0.60241,
+          "tp": 50,
+          "tn": 304,
+          "fp": 29,
+          "fn": 37
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.8474,
+          "ci95_low": 0.78441,
+          "ci95_high": 0.9022
+        },
+        "auprc": {
+          "mean": 0.7191,
+          "ci95_low": 0.60735,
+          "ci95_high": 0.81075
+        },
+        "sens_at_0.50": {
+          "mean": 0.58515,
+          "ci95_low": 0.45713,
+          "ci95_high": 0.70331
+        },
+        "spec_at_0.50": {
+          "mean": 0.89789,
+          "ci95_low": 0.85976,
+          "ci95_high": 0.93313
+        },
+        "f1_at_0.50": {
+          "mean": 0.58949,
+          "ci95_low": 0.4785,
+          "ci95_high": 0.68628
+        },
+        "sens_at_0.56": {
+          "mean": 0.57406,
+          "ci95_low": 0.4466,
+          "ci95_high": 0.6905
+        },
+        "spec_at_0.56": {
+          "mean": 0.9128,
+          "ci95_low": 0.87679,
+          "ci95_high": 0.94587
+        },
+        "f1_at_0.56": {
+          "mean": 0.59913,
+          "ci95_low": 0.48921,
+          "ci95_high": 0.69678
+        },
+        "ece": {
+          "mean": 0.11717,
+          "ci95_low": 0.08306,
+          "ci95_high": 0.15328
+        },
+        "brier": {
+          "mean": 0.12044,
+          "ci95_low": 0.08881,
+          "ci95_high": 0.15297
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.1078,
+        "suspect_mean": 0.3204,
+        "glaucoma_mean": 0.5769
+      }
+    },
+    "exp003_hvflip_4view": {
+      "point_estimates": {
+        "auroc": 0.8444,
+        "auprc": 0.71568,
+        "ece": 0.10685,
+        "brier": 0.12054,
+        "oracle_sens_at_95_spec": 0.55172,
+        "oracle_thr_at_95_spec_in_sample": 0.7058,
+        "at_0.50": {
+          "sens": 0.5977,
+          "spec": 0.9039,
+          "f1": 0.60819,
+          "tp": 52,
+          "tn": 301,
+          "fp": 32,
+          "fn": 35
+        },
+        "at_0.56": {
+          "sens": 0.58621,
+          "spec": 0.90991,
+          "f1": 0.60714,
+          "tp": 51,
+          "tn": 303,
+          "fp": 30,
+          "fn": 36
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.84451,
+          "ci95_low": 0.78086,
+          "ci95_high": 0.90125
+        },
+        "auprc": {
+          "mean": 0.71466,
+          "ci95_low": 0.6007,
+          "ci95_high": 0.80761
+        },
+        "sens_at_0.50": {
+          "mean": 0.5968,
+          "ci95_low": 0.46984,
+          "ci95_high": 0.71233
+        },
+        "spec_at_0.50": {
+          "mean": 0.90385,
+          "ci95_low": 0.86646,
+          "ci95_high": 0.93885
+        },
+        "f1_at_0.50": {
+          "mean": 0.60474,
+          "ci95_low": 0.49315,
+          "ci95_high": 0.70271
+        },
+        "sens_at_0.56": {
+          "mean": 0.58571,
+          "ci95_low": 0.45782,
+          "ci95_high": 0.7
+        },
+        "spec_at_0.56": {
+          "mean": 0.90988,
+          "ci95_low": 0.87307,
+          "ci95_high": 0.94286
+        },
+        "f1_at_0.56": {
+          "mean": 0.60405,
+          "ci95_low": 0.49157,
+          "ci95_high": 0.70001
+        },
+        "ece": {
+          "mean": 0.11487,
+          "ci95_low": 0.08276,
+          "ci95_high": 0.15121
+        },
+        "brier": {
+          "mean": 0.12049,
+          "ci95_low": 0.08889,
+          "ci95_high": 0.15256
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.1134,
+        "suspect_mean": 0.331,
+        "glaucoma_mean": 0.579
+      }
+    },
+    "exp003_clahe": {
+      "point_estimates": {
+        "auroc": 0.84402,
+        "auprc": 0.71126,
+        "ece": 0.146,
+        "brier": 0.14527,
+        "oracle_sens_at_95_spec": 0.50575,
+        "oracle_thr_at_95_spec_in_sample": 0.88443,
+        "at_0.50": {
+          "sens": 0.68966,
+          "spec": 0.83483,
+          "f1": 0.59406,
+          "tp": 60,
+          "tn": 278,
+          "fp": 55,
+          "fn": 27
+        },
+        "at_0.56": {
+          "sens": 0.66667,
+          "spec": 0.84685,
+          "f1": 0.59184,
+          "tp": 58,
+          "tn": 282,
+          "fp": 51,
+          "fn": 29
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.84402,
+          "ci95_low": 0.78006,
+          "ci95_high": 0.90068
+        },
+        "auprc": {
+          "mean": 0.71002,
+          "ci95_low": 0.59726,
+          "ci95_high": 0.80403
+        },
+        "sens_at_0.50": {
+          "mean": 0.68969,
+          "ci95_low": 0.56788,
+          "ci95_high": 0.8
+        },
+        "spec_at_0.50": {
+          "mean": 0.83506,
+          "ci95_low": 0.7851,
+          "ci95_high": 0.88252
+        },
+        "f1_at_0.50": {
+          "mean": 0.59173,
+          "ci95_low": 0.48863,
+          "ci95_high": 0.68627
+        },
+        "sens_at_0.56": {
+          "mean": 0.66689,
+          "ci95_low": 0.54053,
+          "ci95_high": 0.78507
+        },
+        "spec_at_0.56": {
+          "mean": 0.84687,
+          "ci95_low": 0.8,
+          "ci95_high": 0.89235
+        },
+        "f1_at_0.56": {
+          "mean": 0.58938,
+          "ci95_low": 0.48809,
+          "ci95_high": 0.68573
+        },
+        "ece": {
+          "mean": 0.15207,
+          "ci95_low": 0.1156,
+          "ci95_high": 0.18825
+        },
+        "brier": {
+          "mean": 0.14515,
+          "ci95_low": 0.11217,
+          "ci95_high": 0.17769
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.1765,
+        "suspect_mean": 0.3817,
+        "glaucoma_mean": 0.6561
+      }
+    },
+    "ensemble_50_50_prob": {
+      "point_estimates": {
+        "auroc": 0.86038,
+        "auprc": 0.75537,
+        "ece": 0.0896,
+        "brier": 0.0977,
+        "oracle_sens_at_95_spec": 0.5977,
+        "oracle_thr_at_95_spec_in_sample": 0.40502,
+        "at_0.50": {
+          "sens": 0.50575,
+          "spec": 0.98498,
+          "f1": 0.64706,
+          "tp": 44,
+          "tn": 328,
+          "fp": 5,
+          "fn": 43
+        },
+        "at_0.56": {
+          "sens": 0.50575,
+          "spec": 0.997,
+          "f1": 0.66667,
+          "tp": 44,
+          "tn": 332,
+          "fp": 1,
+          "fn": 43
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.86066,
+          "ci95_low": 0.79771,
+          "ci95_high": 0.91522
+        },
+        "auprc": {
+          "mean": 0.75475,
+          "ci95_low": 0.65251,
+          "ci95_high": 0.83883
+        },
+        "sens_at_0.50": {
+          "mean": 0.5054,
+          "ci95_low": 0.37775,
+          "ci95_high": 0.62887
+        },
+        "spec_at_0.50": {
+          "mean": 0.98499,
+          "ci95_low": 0.9705,
+          "ci95_high": 0.99696
+        },
+        "f1_at_0.50": {
+          "mean": 0.64416,
+          "ci95_low": 0.52457,
+          "ci95_high": 0.74748
+        },
+        "sens_at_0.56": {
+          "mean": 0.5054,
+          "ci95_low": 0.37775,
+          "ci95_high": 0.62887
+        },
+        "spec_at_0.56": {
+          "mean": 0.99693,
+          "ci95_low": 0.99068,
+          "ci95_high": 1.0
+        },
+        "f1_at_0.56": {
+          "mean": 0.66381,
+          "ci95_low": 0.54259,
+          "ci95_high": 0.76623
+        },
+        "ece": {
+          "mean": 0.09798,
+          "ci95_low": 0.0667,
+          "ci95_high": 0.13113
+        },
+        "brier": {
+          "mean": 0.09765,
+          "ci95_low": 0.06799,
+          "ci95_high": 0.1292
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.0613,
+        "suspect_mean": 0.2003,
+        "glaucoma_mean": 0.512
+      }
+    },
+    "ensemble_50_50_logit": {
+      "point_estimates": {
+        "auroc": 0.86735,
+        "auprc": 0.76206,
+        "ece": 0.08187,
+        "brier": 0.09731,
+        "oracle_sens_at_95_spec": 0.58621,
+        "oracle_thr_at_95_spec_in_sample": 0.28046,
+        "at_0.50": {
+          "sens": 0.50575,
+          "spec": 0.98498,
+          "f1": 0.64706,
+          "tp": 44,
+          "tn": 328,
+          "fp": 5,
+          "fn": 43
+        },
+        "at_0.56": {
+          "sens": 0.50575,
+          "spec": 0.98498,
+          "f1": 0.64706,
+          "tp": 44,
+          "tn": 328,
+          "fp": 5,
+          "fn": 43
+        }
+      },
+      "patient_bootstrap_95ci": {
+        "auroc": {
+          "mean": 0.86769,
+          "ci95_low": 0.80552,
+          "ci95_high": 0.91989
+        },
+        "auprc": {
+          "mean": 0.76157,
+          "ci95_low": 0.66273,
+          "ci95_high": 0.84483
+        },
+        "sens_at_0.50": {
+          "mean": 0.5054,
+          "ci95_low": 0.37775,
+          "ci95_high": 0.62887
+        },
+        "spec_at_0.50": {
+          "mean": 0.98499,
+          "ci95_low": 0.9705,
+          "ci95_high": 0.99696
+        },
+        "f1_at_0.50": {
+          "mean": 0.64416,
+          "ci95_low": 0.52457,
+          "ci95_high": 0.74748
+        },
+        "sens_at_0.56": {
+          "mean": 0.5054,
+          "ci95_low": 0.37775,
+          "ci95_high": 0.62887
+        },
+        "spec_at_0.56": {
+          "mean": 0.98499,
+          "ci95_low": 0.9705,
+          "ci95_high": 0.99696
+        },
+        "f1_at_0.56": {
+          "mean": 0.64416,
+          "ci95_low": 0.52457,
+          "ci95_high": 0.74748
+        },
+        "ece": {
+          "mean": 0.09161,
+          "ci95_low": 0.05931,
+          "ci95_high": 0.12627
+        },
+        "brier": {
+          "mean": 0.09723,
+          "ci95_low": 0.0665,
+          "ci95_high": 0.13022
+        }
+      },
+      "risk_ordering_means": {
+        "healthy_mean": 0.0423,
+        "suspect_mean": 0.1722,
+        "glaucoma_mean": 0.5067
+      }
+    }
+  },
+  "paired_significance_tests": {
+    "exp002_minus_exp003": {
+      "delta_auroc": {
+        "observed": 0.0176,
+        "ci95_low": -0.01832,
+        "ci95_high": 0.05624,
+        "two_sided_p": 0.338
+      },
+      "delta_auprc": {
+        "observed": 0.04338,
+        "ci95_low": -0.0009,
+        "ci95_high": 0.09633,
+        "two_sided_p": 0.056
+      }
+    },
+    "ensemble_prob_minus_exp002": {
+      "delta_auroc": {
+        "observed": -0.00659,
+        "ci95_low": -0.03677,
+        "ci95_high": 0.0221,
+        "two_sided_p": 0.651
+      },
+      "delta_auprc": {
+        "observed": -0.0123,
+        "ci95_low": -0.04821,
+        "ci95_high": 0.02007,
+        "two_sided_p": 0.455
+      }
+    },
+    "ensemble_logit_minus_exp002": {
+      "delta_auroc": {
+        "observed": 0.00038,
+        "ci95_low": -0.0217,
+        "ci95_high": 0.02209,
+        "two_sided_p": 0.996
+      },
+      "delta_auprc": {
+        "observed": -0.00561,
+        "ci95_low": -0.0315,
+        "ci95_high": 0.0184,
+        "two_sided_p": 0.633
+      }
+    },
+    "exp002_hflip2_minus_single": {
+      "delta_auroc": {
+        "observed": -0.00639,
+        "ci95_low": -0.01621,
+        "ci95_high": 0.00353,
+        "two_sided_p": 0.202
+      },
+      "delta_auprc": {
+        "observed": -0.00728,
+        "ci95_low": -0.02176,
+        "ci95_high": 0.00626,
+        "two_sided_p": 0.287
+      }
+    }
+  },
+  "subgroups": {
+    "exp002_single": {
+      "side_OD": {
+        "n": 210,
+        "positives": 40,
+        "auroc": 0.8874,
+        "auprc": 0.7939
+      },
+      "side_OS": {
+        "n": 210,
+        "positives": 47,
+        "auroc": 0.849,
+        "auprc": 0.7487
+      },
+      "age_under_60": {
+        "n": 170,
+        "positives": 11,
+        "auroc": 0.8919,
+        "auprc": 0.6178
+      },
+      "age_60_plus": {
+        "n": 250,
+        "positives": 76,
+        "auroc": 0.8628,
+        "auprc": 0.8258
+      },
+      "gender_0": {
+        "n": 146,
+        "positives": 35,
+        "auroc": 0.79,
+        "auprc": 0.6636
+      },
+      "gender_1": {
+        "n": 274,
+        "positives": 52,
+        "auroc": 0.9122,
+        "auprc": 0.8379
+      },
+      "phakic_0": {
+        "n": 147,
+        "positives": 19,
+        "auroc": 0.9079,
+        "auprc": 0.7344
+      },
+      "pseudophakic_1": {
+        "n": 265,
+        "positives": 66,
+        "auroc": 0.8504,
+        "auprc": 0.7845
+      }
+    },
+    "exp003_single": {
+      "side_OD": {
+        "n": 210,
+        "positives": 40,
+        "auroc": 0.8768,
+        "auprc": 0.7701
+      },
+      "side_OS": {
+        "n": 210,
+        "positives": 47,
+        "auroc": 0.8216,
+        "auprc": 0.6851
+      },
+      "age_under_60": {
+        "n": 170,
+        "positives": 11,
+        "auroc": 0.8799,
+        "auprc": 0.5869
+      },
+      "age_60_plus": {
+        "n": 250,
+        "positives": 76,
+        "auroc": 0.8493,
+        "auprc": 0.809
+      },
+      "gender_0": {
+        "n": 146,
+        "positives": 35,
+        "auroc": 0.7418,
+        "auprc": 0.588
+      },
+      "gender_1": {
+        "n": 274,
+        "positives": 52,
+        "auroc": 0.9223,
+        "auprc": 0.8185
+      },
+      "phakic_0": {
+        "n": 147,
+        "positives": 19,
+        "auroc": 0.875,
+        "auprc": 0.7062
+      },
+      "pseudophakic_1": {
+        "n": 265,
+        "positives": 66,
+        "auroc": 0.8424,
+        "auprc": 0.7513
+      }
+    },
+    "ensemble_50_50_prob": {
+      "side_OD": {
+        "n": 210,
+        "positives": 40,
+        "auroc": 0.8837,
+        "auprc": 0.7864
+      },
+      "side_OS": {
+        "n": 210,
+        "positives": 47,
+        "auroc": 0.8364,
+        "auprc": 0.7307
+      },
+      "age_under_60": {
+        "n": 170,
+        "positives": 11,
+        "auroc": 0.8908,
+        "auprc": 0.6379
+      },
+      "age_60_plus": {
+        "n": 250,
+        "positives": 76,
+        "auroc": 0.8554,
+        "auprc": 0.822
+      },
+      "gender_0": {
+        "n": 146,
+        "positives": 35,
+        "auroc": 0.766,
+        "auprc": 0.6234
+      },
+      "gender_1": {
+        "n": 274,
+        "positives": 52,
+        "auroc": 0.9244,
+        "auprc": 0.8453
+      },
+      "phakic_0": {
+        "n": 147,
+        "positives": 19,
+        "auroc": 0.891,
+        "auprc": 0.7283
+      },
+      "pseudophakic_1": {
+        "n": 265,
+        "positives": 66,
+        "auroc": 0.8521,
+        "auprc": 0.7786
+      }
+    }
+  },
+  "phase4_h4_oof_site_recalibration": {
+    "exp002_oof_temp": {
+      "note": "Patient-grouped 5-fold OOF temperature recalibration (NOT zero-shot; isolates calibration gap)",
+      "mean_fitted_temperature": 3.89438,
+      "auroc": 0.84281,
+      "auprc": 0.75317,
+      "ece": 0.04954,
+      "brier": 0.09833,
+      "at_0.50": {
+        "sens": 0.44828,
+        "spec": 1.0,
+        "f1": 0.61905
+      }
+    },
+    "exp003_oof_temp": {
+      "note": "Patient-grouped 5-fold OOF temperature recalibration (NOT zero-shot; isolates calibration gap)",
+      "mean_fitted_temperature": 1.49087,
+      "auroc": 0.82227,
+      "auprc": 0.71155,
+      "ece": 0.05754,
+      "brier": 0.11176,
+      "at_0.50": {
+        "sens": 0.62069,
+        "spec": 0.9009,
+        "f1": 0.62069
+      }
+    }
+  }
+}

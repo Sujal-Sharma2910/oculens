@@ -1,0 +1,8 @@
+{
+  "checkpoint": "artifacts\\checkpoints\\stage0_fundus_gatekeeper_best.pt",
+  "duration_min": 18.4,
+  "val_auroc": 1.0,
+  "chaksu_test_pass_rate": 1.0,
+  "papila_unseen_pass_rate": 0.9959,
+  "non_fundus_rejection_rate": 1.0
+}

@@ -1,0 +1,45 @@
+# EXP005-A: Controlled improvement over exp004 (Source-aware balanced sampling + EMA + cosine warmup)
+experiment_id: exp005a_convnext_source_balanced_ema
+hypothesis: >
+  Adding Exponential Moving Average (EMA) weights, explicit source-aware class-balanced
+  sampling across JustRAIGS + Chákṣu (and optional scrubbed SMDG-19), and gentle label
+  smoothing stabilizes ConvNeXt-Tiny calibration and external AUROC over exp004.
+
+safeguards:
+  official_test_excluded: true
+  papila_untouched: true
+  preserve_existing_checkpoints: true
+  allow_vertical_flip: false
+
+model:
+  architecture: convnext_tiny
+  init_checkpoint: artifacts/checkpoints/exp002_convnext_tiny_384_v34_clean_best.pt
+  fine_tune_mode: full  # frozen | partial | full
+  dropout: 0.3
+  image_size: 384
+  grad_checkpointing: false
+
+data:
+  justraigs_manifest: data/splits/justraigs_splits_v3.4_seed42.csv
+  chaksu_dir: data/chaksu
+  smdg_scrubbed_csv: experiments/exp005/artifacts/smdg19_scrubbed_manifest.csv
+  justraigs_neg_replay: 4000
+  chaksu_repeat: 4
+  augmentation_mode: exp004_standard  # exp004_standard | exp005_photometric_dg
+
+training:
+  seed: 42
+  epochs: 6
+  warmup_epochs: 1
+  batch_size: 4
+  grad_accum_steps: 8
+  lr: 6.0e-5
+  backbone_lr_mult: 0.25
+  weight_decay: 0.02
+  loss: weighted_bce  # weighted_bce | focal
+  pos_weight: 2.0
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  use_ema: true
+  ema_decay: 0.995
+  amp: true

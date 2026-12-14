@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#PBS -N oculens_chaksu_setup
+#PBS -j oe
+set -euo pipefail
+PROJECT_ROOT="${OCULENS_PROJECT_ROOT:-${PBS_O_WORKDIR}}"
+DATA_ROOT="${OCULENS_MANIT_DATA_ROOT:-$HOME/OcuLens-AI-data}"
+CHAKSU_ROOT="${DATA_ROOT}/chaksu"
+MANIFEST_ROOT="${DATA_ROOT}/manifests"
+PYTHON_BIN="${PYTHON_BIN:-$HOME/.conda/envs/oculens-hpc/bin/python}"
+export OCULENS_HPC_SCHEDULER=pbs
+export OCULENS_PROJECT_ROOT="$PROJECT_ROOT"
+mkdir -p "$DATA_ROOT/logs" "$CHAKSU_ROOT" "$MANIFEST_ROOT"
+exec > >(tee -a "$DATA_ROOT/logs/setup_${PBS_JOBID:-manual}.log") 2>&1
+cd "$PROJECT_ROOT"
+[[ -x "$PYTHON_BIN" ]] || { echo "Python not found: $PYTHON_BIN. Create the environment using platforms/hpc/README.md" >&2; exit 2; }
+"$PYTHON_BIN" --version
+if [[ "${DOWNLOAD_CHAKSU:-1}" == 1 ]]; then
+  "$PYTHON_BIN" scripts/download_chaksu_archives.py --output-dir "$CHAKSU_ROOT"
+else
+  "$PYTHON_BIN" scripts/download_chaksu_archives.py --output-dir "$CHAKSU_ROOT" --verify-only
+fi
+"$PYTHON_BIN" scripts/prepare_chaksu_manifest.py \
+  --dataset-root "$CHAKSU_ROOT" \
+  --out-manifest-csv "$MANIFEST_ROOT/chaksu_train_val.csv" \
+  --out-test-manifest-csv "$MANIFEST_ROOT/chaksu_official_test.csv" \
+  --val-fraction "${OCULENS_VAL_FRACTION:-0.2}" --seed "${OCULENS_SEED:-42}"
+echo "[DONE] Chákṣu archive verification and manifests complete. No archive extraction performed."
+echo "Train/validation manifest: $MANIFEST_ROOT/chaksu_train_val.csv"
+echo "Untouched official test manifest: $MANIFEST_ROOT/chaksu_official_test.csv"

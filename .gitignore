@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Private datasets, raw archives & large checkpoints (NEVER commit)
+data/
+raw_data/
+shards/
+*.zip
+*.tar
+*.tar.gz
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+
+# Credentials & local reports
+.env
+*.pem
+*.key
+phase0_reports/
+artifacts/*.pt
+artifacts/*.pth
+
+# Patch backups, local DB & frontend build
+*.bak
+*.db
+frontend/node_modules/
+frontend/dist/
+.vercel/
+
+# External datasets & large training artifacts
+external_unseen_papila/
+artifacts/checkpoints/
+artifacts/cache/
+experiments/*/artifacts/
+experiments/*/cache/

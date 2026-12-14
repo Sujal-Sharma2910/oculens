@@ -1,0 +1,45 @@
+# EXP005-B: Stronger Anatomically Safe Photometric Domain Generalization (no vflip, FOV-preserved)
+experiment_id: exp005b_convnext_photometric_dg_ema
+hypothesis: >
+  Simulating cross-camera color temperature, HSV saturation, uneven retinal illumination
+  gradients, and mild sensor noise (while strictly preserving FOV borders and banning
+  vertical flips) improves zero-shot generalization to unseen Topcon/European cameras.
+
+safeguards:
+  official_test_excluded: true
+  papila_untouched: true
+  preserve_existing_checkpoints: true
+  allow_vertical_flip: false
+
+model:
+  architecture: convnext_tiny
+  init_checkpoint: artifacts/checkpoints/exp002_convnext_tiny_384_v34_clean_best.pt
+  fine_tune_mode: full
+  dropout: 0.3
+  image_size: 384
+  grad_checkpointing: false
+
+data:
+  justraigs_manifest: data/splits/justraigs_splits_v3.4_seed42.csv
+  chaksu_dir: data/chaksu
+  smdg_scrubbed_csv: experiments/exp005/artifacts/smdg19_scrubbed_manifest.csv
+  justraigs_neg_replay: 4000
+  chaksu_repeat: 4
+  augmentation_mode: exp005_photometric_dg
+
+training:
+  seed: 42
+  epochs: 6
+  warmup_epochs: 1
+  batch_size: 4
+  grad_accum_steps: 8
+  lr: 6.0e-5
+  backbone_lr_mult: 0.25
+  weight_decay: 0.02
+  loss: weighted_bce
+  pos_weight: 2.0
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  use_ema: true
+  ema_decay: 0.995
+  amp: true

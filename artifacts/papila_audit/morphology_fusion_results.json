@@ -1,0 +1,95 @@
+{
+  "fusion_meta_weights_standardized": {
+    "w_z002": 0.3838,
+    "w_z003": 1.0696,
+    "w_vcdr": 0.2165,
+    "w_acdr": 0.4257,
+    "bias": -2.737
+  },
+  "chaksu_official_test": {
+    "n_samples": 336,
+    "n_positives": 51,
+    "stage1_od_detection_rate": 0.9881,
+    "standalone_vcdr_auroc": 0.65143,
+    "standalone_area_cdr_auroc": 0.7247,
+    "exp002_single": {
+      "auroc": 0.86206,
+      "auprc": 0.63558,
+      "ece": 0.12208,
+      "brier": 0.12,
+      "sens@0.50": 0.11765,
+      "spec@0.50": 0.99649,
+      "f1@0.50": 0.2069
+    },
+    "exp003_single": {
+      "auroc": 0.94434,
+      "auprc": 0.80408,
+      "ece": 0.05564,
+      "brier": 0.06728,
+      "sens@0.50": 0.76471,
+      "spec@0.50": 0.93684,
+      "f1@0.50": 0.72222
+    },
+    "ensemble_50_50_logit": {
+      "auroc": 0.9398,
+      "auprc": 0.80046,
+      "ece": 0.0801,
+      "brier": 0.07961,
+      "sens@0.50": 0.33333,
+      "spec@0.50": 0.99649,
+      "f1@0.50": 0.49275
+    },
+    "fusion_deep_plus_morphology": {
+      "auroc": 0.92515,
+      "auprc": 0.78733,
+      "ece": 0.05579,
+      "brier": 0.06566,
+      "sens@0.50": 0.64706,
+      "spec@0.50": 0.96842,
+      "f1@0.50": 0.70968
+    }
+  },
+  "papila_unseen_external": {
+    "n_samples": 420,
+    "n_positives": 87,
+    "stage1_od_detection_rate": 0.9167,
+    "standalone_vcdr_auroc": 0.50143,
+    "standalone_area_cdr_auroc": 0.48129,
+    "exp002_single": {
+      "auroc": 0.86697,
+      "auprc": 0.76767,
+      "ece": 0.1065,
+      "brier": 0.10329,
+      "sens@0.50": 0.44828,
+      "spec@0.50": 1.0,
+      "f1@0.50": 0.61905
+    },
+    "exp003_single": {
+      "auroc": 0.84937,
+      "auprc": 0.72429,
+      "ece": 0.10131,
+      "brier": 0.12028,
+      "sens@0.50": 0.62069,
+      "spec@0.50": 0.9009,
+      "f1@0.50": 0.62069
+    },
+    "ensemble_50_50_logit": {
+      "auroc": 0.86735,
+      "auprc": 0.76206,
+      "ece": 0.08187,
+      "brier": 0.09731,
+      "sens@0.50": 0.50575,
+      "spec@0.50": 0.98498,
+      "f1@0.50": 0.64706
+    },
+    "fusion_deep_plus_morphology": {
+      "auroc": 0.78106,
+      "auprc": 0.60063,
+      "ece": 0.13137,
+      "brier": 0.14046,
+      "sens@0.50": 0.24138,
+      "spec@0.50": 0.98799,
+      "f1@0.50": 0.375
+    }
+  }
+}

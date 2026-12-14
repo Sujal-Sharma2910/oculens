@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#PBS -N oculens_gpu_smoke
+#PBS -j oe
+set -euo pipefail
+PROJECT_ROOT="${OCULENS_PROJECT_ROOT:-${PBS_O_WORKDIR}}"
+DATA_ROOT="${OCULENS_MANIT_DATA_ROOT:-$HOME/OcuLens-AI-data}"
+PYTHON_BIN="${PYTHON_BIN:-$HOME/.conda/envs/oculens-hpc/bin/python}"
+export OCULENS_HPC_SCHEDULER=pbs OCULENS_PROJECT_ROOT="$PROJECT_ROOT"
+export OCULENS_DATA_ROOT="$DATA_ROOT/chaksu" OCULENS_SCRATCH_ROOT="${TMPDIR:-$DATA_ROOT/job_tmp}"
+export OCULENS_CHECKPOINT_DIR="$DATA_ROOT/checkpoints" OCULENS_LOG_DIR="$DATA_ROOT/logs" OCULENS_REPORT_DIR="$DATA_ROOT/reports"
+export PYTHONPATH="$PROJECT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$DATA_ROOT/logs" "$DATA_ROOT/reports"
+exec > >(tee -a "$DATA_ROOT/logs/gpu_smoke_${PBS_JOBID:-manual}.log") 2>&1
+cd "$PROJECT_ROOT"
+[[ -x "$PYTHON_BIN" ]] || { echo "Python not found: $PYTHON_BIN" >&2; exit 2; }
+command -v nvidia-smi >/dev/null || { echo 'nvidia-smi is unavailable inside allocated GPU job' >&2; exit 3; }
+nvidia-smi
+"$PYTHON_BIN" - <<'PY'
+import torch
+if not torch.cuda.is_available(): raise SystemExit('CUDA unavailable inside PBS GPU allocation; smoke test blocked.')
+torch.cuda.init()
+print('CUDA device count:', torch.cuda.device_count())
+for i in range(torch.cuda.device_count()):
+    p = torch.cuda.get_device_properties(i)
+    print(f'GPU {i}: {p.name} | VRAM={p.total_memory / 1024**3:.2f} GiB')
+PY
+"$PYTHON_BIN" platforms/hpc/detect_environment.py
+"$PYTHON_BIN" platforms/hpc/gpu_smoke.py --output-json "$DATA_ROOT/reports/hpc_gpu_smoke_result.json"

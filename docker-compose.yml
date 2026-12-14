@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: oculens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-oculens}
+      POSTGRES_USER: ${POSTGRES_USER:-oculens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oculens_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - oculens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-oculens} -d ${POSTGRES_DB:-oculens}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: oculens-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      OCULENS_ENV: ${OCULENS_ENV:-production}
+      OCULENS_DATABASE_URL: postgresql://${POSTGRES_USER:-oculens}:${POSTGRES_PASSWORD:-oculens_dev_password}@postgres:5432/${POSTGRES_DB:-oculens}
+      OCULENS_CLASSIFIER_CHECKPOINT: /app/artifacts/checkpoints/${OCULENS_CLASSIFIER_FILE:-exp003_justraigs_to_chaksu_convnext_tiny_384_best.pt}
+      OCULENS_SEG_CHECKPOINT: /app/artifacts/checkpoints/${OCULENS_SEG_FILE:-od_oc_unet_chaksu_best.pt}
+      OCULENS_DEVICE: ${OCULENS_DEVICE:-auto}
+      OCULENS_MC_PASSES: ${OCULENS_MC_PASSES:-8}
+      OCULENS_STORE_IMAGES: "false"
+      OCULENS_RETENTION_DAYS: ${OCULENS_RETENTION_DAYS:-30}
+      OCULENS_CORS_ORIGINS: ${OCULENS_CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts/checkpoints:/app/artifacts/checkpoints:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: oculens-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  oculens_pgdata:

@@ -1,0 +1,179 @@
+{
+  "ckpt_best": {
+    "path": "artifacts\\checkpoints\\exp001_resnet50_384_weighted_bce_best.pt",
+    "size_mb": 318.63,
+    "experiment_id": "exp001_resnet50_384_weighted_bce",
+    "metadata_architecture": "convnext_tiny",
+    "detected_weights_family": "convnext",
+    "first_3_keys": [
+      "backbone.stem.0.weight",
+      "backbone.stem.0.bias",
+      "backbone.stem.1.weight"
+    ],
+    "epoch": 4,
+    "best_epoch": 4,
+    "temperature": 1.02589,
+    "has_optimizer": true,
+    "has_scheduler": true,
+    "history_len": 4
+  },
+  "ckpt_latest": {
+    "path": "artifacts\\checkpoints\\exp001_resnet50_384_weighted_bce_latest.pt",
+    "size_mb": 318.63,
+    "experiment_id": "exp001_resnet50_384_weighted_bce",
+    "metadata_architecture": "convnext_tiny",
+    "detected_weights_family": "convnext",
+    "first_3_keys": [
+      "backbone.stem.0.weight",
+      "backbone.stem.0.bias",
+      "backbone.stem.1.weight"
+    ],
+    "epoch": 8,
+    "best_epoch": 4,
+    "temperature": 1.0,
+    "has_optimizer": true,
+    "has_scheduler": true,
+    "history_len": 8
+  },
+  "full_8_epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.26762,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.97949,
+      "val_pr_auc": 0.75742,
+      "val_f1": 0.66897,
+      "val_balanced_accuracy": 0.88938
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18698,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98365,
+      "val_pr_auc": 0.80353,
+      "val_f1": 0.62808,
+      "val_balanced_accuracy": 0.92764
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.15009,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98407,
+      "val_pr_auc": 0.82747,
+      "val_f1": 0.71353,
+      "val_balanced_accuracy": 0.91045
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.12833,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.9848,
+      "val_pr_auc": 0.83488,
+      "val_f1": 0.74436,
+      "val_balanced_accuracy": 0.90358
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.10797,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98336,
+      "val_pr_auc": 0.84125,
+      "val_f1": 0.72993,
+      "val_balanced_accuracy": 0.90619
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.09235,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98077,
+      "val_pr_auc": 0.81977,
+      "val_f1": 0.69965,
+      "val_balanced_accuracy": 0.89977
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.07715,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98179,
+      "val_pr_auc": 0.83381,
+      "val_f1": 0.74949,
+      "val_balanced_accuracy": 0.87732
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.06486,
+      "batch_size": 4,
+      "grad_accum_steps": 8,
+      "val_auroc": 0.98203,
+      "val_pr_auc": 0.81936,
+      "val_f1": 0.72447,
+      "val_balanced_accuracy": 0.88299
+    }
+  ],
+  "split_and_leakage_audit": {
+    "total_rows": 101423,
+    "split_counts": {
+      "train": 93589,
+      "val": 4700,
+      "calibration": 3134
+    },
+    "split_pos_rates": {
+      "calibration": 0.05105,
+      "train": 0.03068,
+      "val": 0.05085
+    },
+    "patient_id_coverage_pct": 0.0,
+    "fellow_eye_id_coverage_pct": 91.71,
+    "fellow_eye_cross_split_leaks": 10724,
+    "unique_leakage_groups": 7411,
+    "top_5_largest_leakage_groups": {
+      "justraigs::JustRAIGS_Train_0::TRAIN000000": 93589,
+      "justraigs::JustRAIGS_Train_2::TRAIN035211": 11,
+      "justraigs::JustRAIGS_Train_0::TRAIN002313": 6,
+      "justraigs::JustRAIGS_Train_0::TRAIN005310": 6,
+      "justraigs::JustRAIGS_Train_1::TRAIN023485": 6
+    },
+    "exact_dhash_cross_split_overlap": 0
+  },
+  "independent_external_chaksu_test": {
+    "n_samples": 336,
+    "n_positive": 51,
+    "prevalence": 0.15179,
+    "auroc": 0.87375,
+    "pr_auc": 0.64722,
+    "threshold": 0.5,
+    "sensitivity": 0.11765,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "f1": 0.21053,
+    "balanced_accuracy": 0.55882,
+    "brier_score": 0.12731,
+    "sens_at_95_spec": 0.54902,
+    "threshold_at_95_spec": 0.00446,
+    "spec_at_90_sens": 0.56842,
+    "threshold_at_90_sens": 0.00046,
+    "tp": 6,
+    "tn": 285,
+    "fp": 0,
+    "fn": 45,
+    "ece_raw": 0.13151,
+    "ece_calibrated": 0.13024,
+    "brier_raw": 0.12757,
+    "brier_calibrated": 0.12731,
+    "auroc_95_ci": [
+      0.8184,
+      0.9182
+    ],
+    "auprc_95_ci": [
+      0.5139,
+      0.7654
+    ]
+  }
+}

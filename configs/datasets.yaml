@@ -1,0 +1,293 @@
+project:
+  name: OcuLens AI
+  version: 0.3.3.11
+  disclaimer: Educational and research prototype only. Not a clinical diagnostic system.
+hardware_thresholds:
+  min_free_disk_gb_raw_justraigs: 120.0
+  min_free_disk_gb_sharded_cache: 20.0
+  min_gpu_vram_gb_baseline: 12.0
+  recommended_gpu_vram_gb_advanced: 24.0
+datasets:
+  justraigs:
+    role: primary_train_candidate
+    modality: CFP
+    enabled_for_training: true
+    official_record_url: https://zenodo.org/records/10035093
+    challenge_url: https://justraigs.grand-challenge.org/justraigs/
+    zenodo_api_url: https://zenodo.org/api/records/10035093
+    paper_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12882781/
+    expected_images: 101442
+    expected_patients: 55736
+    expected_classes:
+      RG: 3270
+      NRG: 98172
+    has_od_oc_masks: false
+    has_iqa_labels: false
+    download_size_gb: 54.2
+    access_tier: publicly_downloadable
+    license_status: CONFLICT_REQUIRES_CLARIFICATION
+    license_notes: Paper/description states CC BY-NC-SA; Zenodo rights metadata lists
+      CC BY-NC-ND 4.0.
+    redistributable: false
+    overlap_group: eyepacs_rotterdam_101442
+    reference_standard: fundus_only_20_validated_graders_referable_glaucoma
+    label_mapping:
+      RG: 1
+      NRG: 0
+    license_clarification:
+      written_permission_obtained: false
+      verification_date: null
+      verified_by: null
+      ml_training_permitted: null
+      fine_tuning_permitted: null
+      derived_weights_permitted: null
+      non_commercial_research_permitted: null
+      publication_permitted: null
+      weight_sharing_permitted: null
+    third_party_cloud_processing_permitted: null
+  brset:
+    role: secondary_train_or_external_and_iqa
+    modality: CFP
+    enabled_for_training: false
+    official_record_url: https://physionet.org/content/brazilian-ophthalmological/
+    paper_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11239107/
+    expected_images: 16266
+    expected_patients: 8524
+    has_od_oc_masks: false
+    has_iqa_labels: true
+    iqa_axes:
+    - focus
+    - illumination
+    - image_field
+    - artifacts
+    access_tier: credentialed_physionet_dua
+    license_status: PHYSIONET_DUA_REQUIRED
+    license_notes: Requires PhysioNet registration, credentialing, and Data Use Agreement.
+      3 Sao Paulo centers (Canon CR-2, Nikon NF5050).
+    redistributable: false
+    overlap_group: sao_paulo_brazil_brset
+    reference_standard: retinal_specialist_multilabel_and_4axis_quality
+    third_party_cloud_processing_permitted: null
+  chaksu:
+    role: external_test_5_and_segmentation
+    modality: CFP
+    enabled_for_training: false
+    enabled_for_segmentation: true
+    official_record_url: https://figshare.com/articles/dataset/Ch_k_u_A_glaucoma_specific_fundus_image_database/20123135
+    figshare_api_url: https://api.figshare.com/v2/articles/20123135
+    paper_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9898274/
+    expected_images: 1345
+    expected_splits:
+      train: 1009
+      test: 336
+    cameras:
+    - Remidio FoP
+    - Forus
+    - Bosch handheld
+    has_od_oc_masks: true
+    has_iqa_labels: false
+    download_size_gb: 12.0
+    access_tier: publicly_downloadable
+    license_status: CC_BY_4_0
+    license_notes: Official Figshare record (API https://api.figshare.com/v2/articles/20123135,
+      verified 2026-12-01) publishes Chákṣu under CC BY 4.0 (use 12 GB image package,
+      not 230 GB raw). Attribution and citation are required; unrestricted medical-data
+      redistribution is not claimed.
+    redistributable: false
+    overlap_group: manipal_india_chaksu
+    reference_standard: 5_expert_majority_glaucoma_and_staple_od_oc_masks
+    third_party_cloud_processing_permitted: true
+    metadata_verified_date: '2026-12-01'
+    attribution_required: true
+    citation_required: true
+  eyeq:
+    role: auxiliary_iqa_only
+    modality: CFP
+    enabled_for_training: false
+    enabled_for_iqa: true
+    official_record_url: https://github.com/hzfu/eyeq
+    github_api_url: https://api.github.com/repos/HzFu/EyeQ
+    paper_url: https://arxiv.org/html/1907.05345v4
+    expected_images: 28792
+    has_od_oc_masks: false
+    has_iqa_labels: true
+    iqa_classes:
+    - Good
+    - Usable
+    - Reject
+    access_tier: public_labels_eyepacs_images
+    license_status: CC_BY_NC_SA_4_0_LABELS
+    license_notes: Labels CC BY-NC-SA 4.0; source images from EyePACS. Must SHA-256/dHash
+      deduplicate against JustRAIGS val/cal.
+    redistributable: false
+    overlap_group: eyepacs_parent_pool
+    reference_standard: 3_level_retinal_image_quality_grading
+    third_party_cloud_processing_permitted: null
+  refuge:
+    role: external_test_1_and_segmentation
+    modality: CFP
+    enabled_for_training: false
+    enabled_for_segmentation: true
+    official_record_url: https://refuge.grand-challenge.org/Details/
+    paper_url: https://arxiv.org/html/2202.08994v3
+    expected_images: 1200
+    expected_classes:
+      glaucoma: 120
+      non_glaucoma: 1080
+    has_od_oc_masks: true
+    has_iqa_labels: false
+    access_tier: registration_required
+    license_status: NON_COMMERCIAL_CHALLENGE_TERMS
+    license_notes: 'Grand Challenge registration required; non-commercial research
+      use (REFUGE2: CC BY-NC-ND 4.0).'
+    redistributable: false
+    overlap_group: zhongshan_china_refuge
+    reference_standard: clinical_diagnosis_with_oct_and_visual_field
+    third_party_cloud_processing_permitted: null
+  rim_one_dl:
+    role: external_test_2_and_segmentation
+    modality: CFP_cropped_od
+    enabled_for_training: false
+    enabled_for_segmentation: true
+    official_record_url: https://github.com/miag-ull/rim-one-dl
+    github_api_url: https://api.github.com/repos/miag-ull/rim-one-dl
+    paper_url: https://www.ias-iss.org/ojs/IAS/article/view/2346
+    expected_images: 485
+    expected_classes:
+      glaucoma: 172
+      normal: 313
+    has_od_oc_masks: true
+    has_iqa_labels: false
+    access_tier: publicly_downloadable
+    license_status: RESEARCH_EDUCATIONAL_ONLY
+    license_notes: Research/educational use; no redistribution; preserve official
+      HUC vs HUMS+HCSC hospital split.
+    redistributable: false
+    overlap_group: spanish_hospitals_rim_one
+    reference_standard: two_expert_retinography_with_od_oc_masks
+    third_party_cloud_processing_permitted: null
+  g1020:
+    role: external_test_3_and_segmentation
+    modality: CFP
+    enabled_for_training: false
+    enabled_for_segmentation: true
+    official_record_url: https://arxiv.org/abs/2006.09158
+    expected_images: 1020
+    expected_patients: 432
+    expected_classes:
+      glaucoma: 296
+      healthy: 724
+    has_od_oc_masks: true
+    has_iqa_labels: false
+    access_tier: verify_official_host
+    license_status: VERIFY_ON_DOWNLOAD
+    license_notes: IJCNN 2020 (DFKI). Verify original download source and license
+      text prior to ingestion.
+    redistributable: false
+    overlap_group: kaiserslautern_germany_g1020
+    reference_standard: clinical_glaucoma_diagnosis_routine_practice
+    third_party_cloud_processing_permitted: null
+  papila:
+    role: external_test_4_and_segmentation
+    modality: CFP
+    enabled_for_training: false
+    enabled_for_segmentation: true
+    official_record_url: https://www.nature.com/articles/s41597-022-01388-1
+    figshare_url: https://figshare.com/articles/dataset/PAPILA/14798004/1
+    figshare_api_url: https://api.figshare.com/v2/articles/14798004
+    expected_images: 488
+    expected_patients: 244
+    expected_eyes: 488
+    expected_classes:
+      healthy: 333
+      glaucoma: 87
+      suspect: 68
+    has_od_oc_masks: true
+    has_iqa_labels: false
+    access_tier: publicly_downloadable
+    license_status: CLARIFICATION_REQUIRED_LICENSE_CONFLICT
+    license_notes: License evidence across Figshare and associated publication records
+      requires clarification before third-party cloud processing. Keep OD/OS bilateral
+      eyes grouped by patient; cloud processing remains blocked until license terms
+      are independently verified.
+    redistributable: false
+    overlap_group: murcia_spain_papila
+    reference_standard: clinical_diagnosis_with_humphrey_vf_iop_and_od_oc_contours
+    third_party_cloud_processing_permitted: null
+  odir_5k:
+    role: optional_auxiliary_multidisease
+    modality: CFP
+    enabled_for_training: false
+    official_record_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13132777/
+    expected_images: 10000
+    expected_patients: 5000
+    has_od_oc_masks: false
+    has_iqa_labels: false
+    access_tier: registration_required
+    license_status: NON_COMMERCIAL_RESEARCH
+    license_notes: Patient-level multi-disease OR labels; requires per-eye keyword
+      filtering before glaucoma use.
+    redistributable: false
+    overlap_group: china_odir_5k
+    reference_standard: patient_level_multidisease_keywords
+    third_party_cloud_processing_permitted: null
+  airogs:
+    role: excluded_duplicate_restricted
+    modality: CFP
+    enabled_for_training: false
+    excluded: true
+    official_record_url: https://zenodo.org/records/5745364
+    zenodo_api_url: https://zenodo.org/api/records/5745364
+    expected_images: 101442
+    expected_patients: 54274
+    access_tier: restricted_institutional_access
+    license_status: RESTRICTED_ACCESS
+    license_notes: Restricted on Zenodo and shares 100% of training EyePACS images
+      with JustRAIGS. Do NOT pool.
+    redistributable: false
+    overlap_group: eyepacs_rotterdam_101442
+    third_party_cloud_processing_permitted: null
+  smdg_19:
+    role: excluded_aggregator_leakage_risk
+    modality: CFP
+    enabled_for_training: false
+    excluded: true
+    official_record_url: https://www.mdpi.com/2227-7080/14/7/435
+    access_tier: publicly_downloadable
+    license_status: COMPOSITE_AGGREGATOR
+    license_notes: Aggregates REFUGE, RIM-ONE, G1020, PAPILA, Drishti-GS, ORIGA, ACRIMA.
+      Banned from training to prevent external test leakage.
+    redistributable: false
+    overlap_group: smdg_19_composite
+    third_party_cloud_processing_permitted: null
+  harvard_fairvlmed:
+    role: excluded_wrong_modality_slo
+    modality: SLO_fundus
+    enabled_for_training: false
+    excluded: true
+    official_record_url: https://huggingface.co/datasets/harvardairobotics/FairVLMed
+    paper_url: https://arxiv.org/html/2403.19949v2
+    expected_images: 10000
+    expected_patients: 10000
+    access_tier: registration_required
+    license_status: CC_BY_NC_ND_4_0
+    license_notes: Uses Scanning Laser Ophthalmoscopy (SLO), not color fundus photography
+      (CFP).
+    redistributable: false
+    overlap_group: harvard_meei_slo
+    third_party_cloud_processing_permitted: null
+  grape:
+    role: excluded_longitudinal_progression_only
+    modality: CFP_OCT_VF
+    enabled_for_training: false
+    excluded: true
+    official_record_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10404253/
+    expected_patients: 144
+    expected_eyes: 263
+    access_tier: publicly_downloadable
+    license_status: CC_BY_4_0
+    license_notes: Longitudinal glaucoma progression cohort (no healthy controls);
+      unsuitable for binary screening.
+    redistributable: false
+    overlap_group: china_grape_longitudinal
+    third_party_cloud_processing_permitted: null
